@@ -79,7 +79,10 @@ func rotate_piece():
 	print("** Rotating piece")
 	
 	var new_shape = []
-	if piece_height() == piece_width():
+	if piece_height() == 1 && piece_width() == 1:
+		return
+		
+	if piece_height() >= 1 && piece_height() == piece_width():
 		for row in len(shape):
 			var row_shape = []
 			for col in len(shape[row]):
@@ -87,11 +90,12 @@ func rotate_piece():
 			new_shape.append(row_shape)
 	else:
 		# hack to make 2 horizontal shapes to 2 vertical shape
-		if len(shape) == 2:
-			new_shape.append([shape[0], shape[1]])
-		elif len(shape) == 1:
-			new_shape.append(shape[0])
-			new_shape.append(shape[1])
+		if len(shape) == 1:
+			new_shape.append([shape[0][0]])
+			new_shape.append([shape[0][1]])
+		elif len(shape) == 2:
+			new_shape.append([shape[0][0], shape[1][0]])
+			
 	
 	print_piece(new_shape)
 	shape = new_shape

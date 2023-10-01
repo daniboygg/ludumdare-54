@@ -75,7 +75,6 @@ script = ExtResource("1_qqccw")
 
 [node name="SushiPiece" type="CharacterBody2D" parent="Background"]
 script = ExtResource("1_xdfnn")
-shape_definition = "xx|xo"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Background/SushiPiece"]
 libraries = {
