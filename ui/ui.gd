@@ -3,6 +3,7 @@ extends CanvasLayer
 @export var arena_time_manager: Node
 @onready var time_label = %TimeLabel
 @onready var panel_container = %Panel
+@onready var animation_player = $AnimationPlayer
 
 
 func _ready():
@@ -15,6 +16,10 @@ func _process(_delta):
 	assert(arena_time_manager != null, "You must set an arena_time_manager")
 	var time_elapsed = arena_time_manager.get_time_elapsed()
 	time_label.text = format_seconds_to_string(time_elapsed)
+	
+	if time_elapsed <= 10:
+		if not animation_player.is_playing():
+			animation_player.play("wiggle")
 	
 	
 func format_seconds_to_string(seconds: float) -> String:
