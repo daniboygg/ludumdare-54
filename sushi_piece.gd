@@ -1,32 +1,42 @@
 extends CharacterBody2D
 
-@export var size: String = "xo|xo|xx"
+@export var size: String = "xx"
+
+@onready var timer = $Timer
+
+var debug = true
 
 var piece_width := 1
 var piece_height := 1
 
-var debug = true
 var margin := 0
 var is_toggled := false
 
 func _ready():
 	draw_piece()
+	timer.stop()
 
 
 func _process(delta):
-	var movement_vector := get_movement_vector()
 	
-	if position.x <= 0 && movement_vector.x == -1:
-		movement_vector.x = 0
-	if position.x >= (get_viewport().get_visible_rect().size.x - Global.CELL_SIZE * piece_width) && movement_vector.x == 1:
-		movement_vector.x = 0	
+	var parent_width = get_parent().size.x
+	var parent_height = get_parent().size.y
 	
-	if position.y <= 0 && movement_vector.y == -1:
-		movement_vector.y = 0
-	if position.y >= (get_viewport().get_visible_rect().size.y - Global.CELL_SIZE * piece_height) && movement_vector.y == 1:
-		movement_vector.y = 0
-	
-	position = position + movement_vector * Global.CELL_SIZE
+	if timer.is_stopped():
+		var movement_vector := get_movement_vector()
+		
+		if position.x <= 0 && movement_vector.x == -1:
+			movement_vector.x = 0
+		if position.x >= (parent_width - Global.CELL_SIZE * piece_width) && movement_vector.x == 1:
+			movement_vector.x = 0	
+		
+		if position.y <= 0 && movement_vector.y == -1:
+			movement_vector.y = 0
+		if position.y >= (parent_height - Global.CELL_SIZE * piece_height) && movement_vector.y == 1:
+			movement_vector.y = 0
+		
+		position = position + movement_vector * Global.CELL_SIZE
+		timer.start()
 	
 #	if Input.is_action_just_pressed("ui_rotate"):
 #		rotate(PI/2)
@@ -79,3 +89,4 @@ func draw_piece():
 		rect.custom_minimum_size = Vector2(Global.CELL_SIZE * piece_width, Global.CELL_SIZE * piece_height)
 		rect.color.a = 0.05
 		add_child(rect)
+		move_child(rect, 0)

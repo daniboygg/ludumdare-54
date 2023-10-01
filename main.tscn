@@ -1,32 +1,60 @@
-[gd_scene load_steps=4 format=3 uid="uid://dtiq3qoeo1pjc"]
+[gd_scene load_steps=7 format=3 uid="uid://dtiq3qoeo1pjc"]
 
+[ext_resource type="Script" path="res://main.gd" id="1_etph3"]
 [ext_resource type="Script" path="res://background.gd" id="1_qqccw"]
 [ext_resource type="Script" path="res://sushi_piece.gd" id="1_xdfnn"]
+[ext_resource type="PackedScene" uid="uid://cwy72p08fr6td" path="res://components/arena_time_manager.tscn" id="2_pymw2"]
+[ext_resource type="PackedScene" uid="uid://2hdqlrcfs6y1" path="res://ui/ui.tscn" id="2_ywivg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_grrtx"]
 size = Vector2(64, 64)
 
 [node name="Main" type="Node"]
+script = ExtResource("1_etph3")
+
+[node name="UI" parent="." node_paths=PackedStringArray("arena_time_manager") instance=ExtResource("2_ywivg")]
+layer = -1
+arena_time_manager = NodePath("../ArenaTimeManager")
+
+[node name="ArenaTimeManager" parent="." instance=ExtResource("2_pymw2")]
+wait_time = 5.0
 
 [node name="Background" type="ColorRect" parent="."]
-anchors_preset = 15
-anchor_right = 1.0
+custom_minimum_size = Vector2(1200, 600)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
+offset_left = -600.0
+offset_top = -650.0
+offset_right = 600.0
+offset_bottom = -50.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
 color = Color(0.376471, 0.329412, 0.321569, 1)
 script = ExtResource("1_qqccw")
 
-[node name="SushiPiece" type="CharacterBody2D" parent="."]
+[node name="SushiPiece" type="CharacterBody2D" parent="Background"]
 script = ExtResource("1_xdfnn")
+size = "xx|xo"
 
-[node name="ColorRect" type="ColorRect" parent="SushiPiece"]
+[node name="ColorRect" type="ColorRect" parent="Background/SushiPiece"]
 custom_minimum_size = Vector2(64, 64)
 offset_right = 64.0
 offset_bottom = 64.0
 color = Color(0.25098, 0.0941176, 0.0941176, 1)
+metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SushiPiece"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/SushiPiece"]
 visible = false
 position = Vector2(32, 32)
 shape = SubResource("RectangleShape2D_grrtx")
+metadata/_edit_lock_ = true
+
+[node name="Timer" type="Timer" parent="Background/SushiPiece"]
+wait_time = 0.07
+one_shot = true
+autostart = true
