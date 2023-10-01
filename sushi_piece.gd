@@ -1,6 +1,11 @@
+class_name SushiPiece
 extends CharacterBody2D
 
-@export var size: String = "xx"
+@export var shape: String = "xx"
+@export var rows: int = 0
+@export var cols: int = 0
+@export var left_margin: int = 0
+@export var top_margin: int = 0
 
 @onready var timer = $Timer
 
@@ -15,22 +20,24 @@ var is_toggled := false
 func _ready():
 	draw_piece()
 	timer.stop()
+	print(position)
 
 
 func _process(delta):
+	var parent_width = cols * Global.CELL_SIZE
+	var parent_height = rows * Global.CELL_SIZE
 	
-	var parent_width = get_parent().size.x
-	var parent_height = get_parent().size.y
+	print(position)
 	
 	if timer.is_stopped():
 		var movement_vector := get_movement_vector()
 		
-		if position.x <= 0 && movement_vector.x == -1:
+		if position.x <= left_margin && movement_vector.x == -1:
 			movement_vector.x = 0
 		if position.x >= (parent_width - Global.CELL_SIZE * piece_width) && movement_vector.x == 1:
 			movement_vector.x = 0	
 		
-		if position.y <= 0 && movement_vector.y == -1:
+		if position.y <= top_margin && movement_vector.y == -1:
 			movement_vector.y = 0
 		if position.y >= (parent_height - Global.CELL_SIZE * piece_height) && movement_vector.y == 1:
 			movement_vector.y = 0
@@ -53,7 +60,7 @@ func get_movement_vector() -> Vector2:
 
 
 func draw_piece():
-	var split = size.split("|")
+	var split = shape.split("|")
 	piece_height = len(split)
 	
 	for child in get_children():

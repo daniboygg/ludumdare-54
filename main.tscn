@@ -17,19 +17,17 @@ layer = -1
 arena_time_manager = NodePath("../ArenaTimeManager")
 
 [node name="ArenaTimeManager" parent="." instance=ExtResource("2_pymw2")]
-wait_time = 15.0
 
 [node name="Background" type="ColorRect" parent="."]
-custom_minimum_size = Vector2(1200, 600)
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -600.0
+offset_left = -611.0
 offset_top = -650.0
-offset_right = 600.0
-offset_bottom = -50.0
+offset_right = 611.0
+offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 4
@@ -39,7 +37,7 @@ script = ExtResource("1_qqccw")
 
 [node name="SushiPiece" type="CharacterBody2D" parent="Background"]
 script = ExtResource("1_xdfnn")
-size = "xx|xx"
+shape = "xxx|oox"
 
 [node name="ColorRect" type="ColorRect" parent="Background/SushiPiece"]
 custom_minimum_size = Vector2(64, 64)
