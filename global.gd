@@ -2,5 +2,5 @@ extends Node
 
 signal new_ingredient
 
-const CELL_SIZE := 64*2
+const CELL_SIZE := 64*4
 

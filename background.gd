@@ -7,8 +7,8 @@ var cols = 0
 var left_margin = 0
 var top_margin = 0
 
-var sushis_placed: Array[SushiPiece] = []
-var cells: Array[CellData] = []
+var sushis_placed: Array[SushiPiece] = [] 
+var cells = []  # array of arrays true if cell occupied
 
 var debug := true
 
@@ -19,8 +19,10 @@ func _ready():
 	cols = floor(width / Global.CELL_SIZE)
 	rows = floor(height / Global.CELL_SIZE)
 	for row in rows:
+		var row_cells = []
 		for col in cols:
-			cells.append(CellData.new(Vector2i(row, col), false))
+			row_cells.append(false)
+		cells.append(row_cells)
 	
 	if debug:
 		print_board()
@@ -43,24 +45,29 @@ func _draw():
 
 
 func on_piece_placed():
-	var can_place_sushi = true
 	
-	var initial_position = get_cell_position(sushi_piece.position)
-	for cell_index in range(len(sushi_piece.shape)):
-		var final_position = initial_position + sushi_piece.shape[cell_index]
-		if cells[position_to_coordinates(final_position)].is_occupied:
-			can_place_sushi = false
-			break
-	
-	if not can_place_sushi:
-		sushi_piece.play_wrong_place_animation()
-		return
+	for row in len(sushi_piece.shape):
+		for col in len(sushi_piece.shape[row]):
+			var checking_position = get_cell_position(Vector2(
+				sushi_piece.position.x + col * Global.CELL_SIZE + 1,
+				sushi_piece.position.y + row * Global.CELL_SIZE + 1,
+			))
+			if sushi_piece.shape[row][col] && cells[checking_position.x][checking_position.y]:
+				sushi_piece.play_wrong_place_animation()
+				return
+		
 	
 	sushi_piece.place_piece()
 	sushis_placed.append(sushi_piece)
-	for cell_index in range(len(sushi_piece.shape)):
-		var final_position = initial_position + sushi_piece.shape[cell_index]
-		cells[position_to_coordinates(final_position)].is_occupied = true
+	
+	for row in len(sushi_piece.shape):
+		for col in len(sushi_piece.shape[row]):
+			var checking_position = get_cell_position(Vector2(
+				sushi_piece.position.x + col * Global.CELL_SIZE + 1,
+				sushi_piece.position.y + row * Global.CELL_SIZE + 1,
+			))
+			if sushi_piece.shape[row][col]:
+				cells[checking_position.x][checking_position.y] = true
 		
 	if debug:
 		print_board()
@@ -85,14 +92,11 @@ func select_shushi_piece(piece: SushiPiece):
 	
 func print_board():
 	print("Board status")
-	for row in rows:
-			var row_str = ""
-			for col in cols:
-				if cells[row * cols + col].is_occupied:
-					row_str += "x"
-				else:
-					row_str += "o"
-			print(row_str)
+	for row in len(cells):
+		var row_str = ""
+		for col in len(cells[row]):
+			row_str += "x" if cells[row][col] else "o"
+		print(row_str)
 	print()
 	
 

@@ -16,17 +16,24 @@ signal piece_placed
 
 var debug = true
 
-var piece_width := 1
-var piece_height := 1
-
 var margin := 0
 var is_placed := false
 
-var shape: Array[Vector2i] = []
+var shape: Array = []  # array of arrays true if cell occupied
 var is_shaped_defined := false
 
 
 func _ready():
+	var split = shape_definition.split("|")
+	for row_index in len(split):
+		var row = split[row_index]
+		var row_shape = []
+		for col_index in len(row):
+			row_shape.append(row[col_index] == "x")
+		shape.append(row_shape)
+					
+	
+	print_piece(shape)
 	draw_piece()
 	timer.stop()
 
@@ -43,19 +50,19 @@ func _process(delta):
 		
 		if position.x <= left_margin && movement_vector.x == -1:
 			movement_vector.x = 0
-		if position.x >= (parent_width - Global.CELL_SIZE * piece_width) && movement_vector.x == 1:
+		if position.x >= (parent_width - Global.CELL_SIZE * piece_width()) && movement_vector.x == 1:
 			movement_vector.x = 0	
 		
 		if position.y <= top_margin && movement_vector.y == -1:
 			movement_vector.y = 0
-		if position.y >= (parent_height - Global.CELL_SIZE * piece_height) && movement_vector.y == 1:
+		if position.y >= (parent_height - Global.CELL_SIZE * piece_height()) && movement_vector.y == 1:
 			movement_vector.y = 0
 		
 		position = position + movement_vector * Global.CELL_SIZE
 		timer.start()
 	
-#	if Input.is_action_just_pressed("ui_rotate"):
-#		rotate(PI/2)
+	if Input.is_action_just_pressed("ui_rotate"):
+		rotate_piece()
 
 	if Input.is_action_just_pressed("ui_toggle_piece"):
 		piece_placed.emit()
@@ -68,29 +75,50 @@ func get_movement_vector() -> Vector2:
 	return Vector2(x_movement, y_movement)
 
 
+func rotate_piece():
+	print("** Rotating piece")
+	
+	var new_shape = []
+	if piece_height() == piece_width():
+		for row in len(shape):
+			var row_shape = []
+			for col in len(shape[row]):
+				row_shape.append(shape[len(shape) - 1 - col][row])
+			new_shape.append(row_shape)
+	else:
+		# hack to make 2 horizontal shapes to 2 vertical shape
+		if len(shape) == 2:
+			new_shape.append([shape[0], shape[1]])
+		elif len(shape) == 1:
+			new_shape.append(shape[0])
+			new_shape.append(shape[1])
+	
+	print_piece(new_shape)
+	shape = new_shape
+	draw_piece()
+	
+
+func print_piece(shape: Array):
+	print("** Piece")
+	for row in len(shape):
+		var row_str = ""
+		for col in len(shape[row]):
+			row_str +=  "x" if shape[row][col] else "o"
+		print(row_str)
+	print()
+
+
 func place_piece():
 	is_placed = true
 	draw_piece()
 
 func draw_piece():
-	var split = shape_definition.split("|")
-	piece_height = len(split)
-	
 	for child in color_rect.get_children():
 		color_rect.remove_child(child)
-	
-	for row_index in piece_height:
-		var row = split[row_index]
-		var row_width = len(row)
-		if row_width >= piece_width:
-			piece_width = row_width
-		
-		for col_index in range(row_width - 1, -1, -1):
-			if row[col_index] == "x":
-				
-				if not is_shaped_defined:
-					shape.append(Vector2i(row_index, col_index))
-				
+
+	for row_index in len(shape):
+		for col_index in range(len(shape[row_index]) - 1, -1, -1):
+			if shape[row_index][col_index]:
 				var shadow = ColorRect.new()
 				shadow.custom_minimum_size = Vector2(Global.CELL_SIZE - margin, Global.CELL_SIZE - margin)
 				shadow.color = Color(1, 0.369, 0.369).darkened(0.5)
@@ -106,17 +134,7 @@ func draw_piece():
 
 				shadow.add_child(piece_box)
 				color_rect.add_child(shadow)
-				
-	
-	color_rect.custom_minimum_size = Vector2(Global.CELL_SIZE * piece_width, Global.CELL_SIZE * piece_height)
-	color_rect.pivot_offset = color_rect.custom_minimum_size / 2
-	color_rect.color.a = 0.05
-	if not debug:
-		color_rect.color.a = 0
-	
-	if not is_shaped_defined:
-		is_shaped_defined = true
-	
+
 
 func play_wrong_place_animation():
 #	var rotation_amount = deg_to_rad(5)
@@ -130,3 +148,13 @@ func play_wrong_place_animation():
 	
 	animation_player.play("wrong_placement")
 	
+
+func piece_width():
+	var width = 0
+	for row in piece_height():
+		if len(shape[row]) > width:
+			width = len(shape[row])
+	return width
+
+func piece_height():
+	return len(shape)
