@@ -5,6 +5,9 @@ extends TextureRect
 
 @onready var sushi_piece = $SushiPiece
 
+var index := 0
 
 func set_sushi_piece(index: int):
-	sushi_piece.texture = sushi_images[index]
+	self.index = index
+	sushi_piece.texture = sushi_images[self.index]
+	

@@ -18,7 +18,7 @@ signal piece_placed
 @onready var timer = $Timer
 @onready var sprite_2d = $ColorRect/SushiLayer/Sprite2D
 
-var debug = true
+var debug = false
 
 var margin := 0
 var shadow_margin := 10
@@ -29,7 +29,8 @@ var shape: Array = []  # array of arrays true if cell occupied
 
 func _ready():
 	create_sushi_piece()
-	print_piece(shape)
+	if debug:
+		print_piece(shape)
 	draw_piece()
 	timer.stop()
 
@@ -64,16 +65,10 @@ func _process(delta):
 		rotate_piece()
 		
 	if Input.is_action_just_pressed("ui_change_piece"):
-		const sushi_shapes = [
-			"x",
-			"xx",
-			"xx|ox",
-			"xx|xx",
-		]
-		var index = sushi_shapes.find(shape_definition)
+		var index = Global.SUSHI_SHAPES.find(shape_definition)
 		if index == -1:
 			return
-		shape_definition = sushi_shapes[(index + 1) % len(sushi_shapes)] 
+		shape_definition = Global.SUSHI_SHAPES[(index + 1) % len(Global.SUSHI_SHAPES)] 
 		create_sushi_piece()
 		draw_piece()
 
@@ -95,7 +90,8 @@ func get_movement_vector() -> Vector2:
 
 
 func rotate_piece():
-	print("** Rotating piece")
+	if debug:
+		print("** Rotating piece")
 	
 	var new_shape = []
 	var margin = 0
@@ -103,9 +99,9 @@ func rotate_piece():
 		margin = shadow_margin
 		
 	match shape_definition:
-		"x", "xx|xx":
+		Global.SUSHI_SHAPES[0], Global.SUSHI_SHAPES[3]:
 			return
-		"xx":
+		Global.SUSHI_SHAPES[1]:
 			# hack to make 2 horizontal shapes to 2 vertical shape
 			if len(shape) == 1:
 				# to vertical
@@ -119,7 +115,7 @@ func rotate_piece():
 				sushi_layer.position.x = 0
 				sushi_layer.position.y = 0
 				sushi_layer.rotation = 0
-		"xx|ox":
+		Global.SUSHI_SHAPES[2]:
 			for row in len(shape):
 				var row_shape = []
 				for col in len(shape[row]):
@@ -129,7 +125,8 @@ func rotate_piece():
 		_:
 			push_error("Not implemented shape for sushi piece")	
 	
-	print_piece(new_shape)
+	if debug:
+		print_piece(new_shape)
 	shape = new_shape
 	draw_piece()
 	
@@ -192,13 +189,13 @@ func draw_piece():
 	
 	sprite_2d.scale = Vector2.ONE * (Global.CELL_SIZE / Global.IMAGE_CELL_SIZE)
 	match shape_definition:
-		"x":
+		Global.SUSHI_SHAPES[0]:
 			sprite_2d.texture = images[0]
 			sushi_layer.position = Vector2(Global.CELL_SIZE / 2, Global.CELL_SIZE / 2) 
 			if not is_placed:
 				sushi_layer.position.x += shadow_margin 
 				sushi_layer.position.y += -shadow_margin
-		"xx":
+		Global.SUSHI_SHAPES[1]:
 			sprite_2d.texture = images[1]
 			if len(shape) == 1:
 				sushi_layer.position = Vector2(Global.CELL_SIZE, Global.CELL_SIZE / 2)
@@ -207,13 +204,13 @@ func draw_piece():
 			if not is_placed:
 				sushi_layer.position.x += shadow_margin 
 				sushi_layer.position.y += -shadow_margin
-		"xx|ox":
+		Global.SUSHI_SHAPES[2]:
 			sprite_2d.texture = images[2]
 			sushi_layer.position = Vector2(Global.CELL_SIZE, Global.CELL_SIZE) 
 			if not is_placed:
 				sushi_layer.position.x += shadow_margin 
 				sushi_layer.position.y += -shadow_margin
-		"xx|xx":
+		Global.SUSHI_SHAPES[3]:
 			sprite_2d.texture = images[3]
 			sushi_layer.position = Vector2(Global.CELL_SIZE, Global.CELL_SIZE) 
 			if not is_placed:

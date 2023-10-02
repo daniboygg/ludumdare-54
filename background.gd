@@ -1,8 +1,5 @@
 extends ColorRect
 
-@onready var sushi_piece = $SushiPiece
-
-
 var rows = 0
 var cols = 0
 var left_margin = 0
@@ -10,16 +7,18 @@ var top_margin = 0
 
 var sushi_scene = preload("res://sushi/sushi_piece.tscn")
 
-var sushis_placed: Array[SushiPiece] = [] 
+var sushi_piece: SushiPiece = null
+
 var cells = []  # array of arrays true if cell occupied
 
-var debug := true
+var debug := false
 
 func _ready():
 	var width := size.x
 	var height := size.y
 	
 	color = Color.SANDY_BROWN.darkened(0.55)
+	Global.sushis_placed = []
 	
 	cols = floor(width / Global.CELL_SIZE)
 	rows = floor(height / Global.CELL_SIZE)
@@ -35,7 +34,7 @@ func _ready():
 	left_margin = (size.x - cols * Global.CELL_SIZE) / 2
 	top_margin = (size.y - rows * Global.CELL_SIZE) / 2
 	
-	select_shushi_piece(sushi_piece)
+	generate_next_piece()
 
 
 func _draw():
@@ -78,7 +77,8 @@ func on_piece_placed():
 		
 	
 	sushi_piece.place_piece()
-	sushis_placed.append(sushi_piece)
+	Global.sushis_placed.append(sushi_piece)
+	Global.sushi_placed.emit(sushi_piece)
 	
 	for row in len(sushi_piece.shape):
 		for col in len(sushi_piece.shape[row]):
@@ -92,10 +92,18 @@ func on_piece_placed():
 	if debug:
 		print_board()
 	
-	var new_sushi_piece = sushi_scene.instantiate()
+	generate_next_piece()
+
+
+func generate_next_piece():
+	var new_sushi_piece := sushi_scene.instantiate() as SushiPiece
+	if sushi_piece != null:
+		new_sushi_piece.shape_definition = sushi_piece.shape_definition
+		
+	sushi_piece = new_sushi_piece
+	Global.sushi_piece = new_sushi_piece
 	add_child(new_sushi_piece)
 	select_shushi_piece(new_sushi_piece)
-	
 	
 
 func select_shushi_piece(piece: SushiPiece):
@@ -121,8 +129,8 @@ func print_board():
 	print()
 	
 
-func position_to_coordinates(position: Vector2i) -> int:
-	return position.x * cols + position.y
+func position_to_coordinates(pos: Vector2i) -> int:
+	return pos.x * cols + pos.y
 
 	
 func get_cell_position(position: Vector2) -> Vector2i:

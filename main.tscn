@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://background.gd" id="1_qqccw"]
 [ext_resource type="PackedScene" uid="uid://cwy72p08fr6td" path="res://components/arena_time_manager.tscn" id="2_pymw2"]
 [ext_resource type="PackedScene" uid="uid://2hdqlrcfs6y1" path="res://ui/ui.tscn" id="2_ywivg"]
-[ext_resource type="PackedScene" uid="uid://cmj57an5gr7uh" path="res://sushi/sushi_piece.tscn" id="5_skodi"]
+[ext_resource type="PackedScene" uid="uid://05u1gs13inue" path="res://game_loop/new_ingredient_manager.tscn" id="3_s1g2f"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_etph3")
@@ -12,6 +12,9 @@ script = ExtResource("1_etph3")
 [node name="UI" parent="." node_paths=PackedStringArray("arena_time_manager") instance=ExtResource("2_ywivg")]
 layer = -1
 arena_time_manager = NodePath("../ArenaTimeManager")
+
+[node name="NewIngredientManager" parent="." instance=ExtResource("3_s1g2f")]
+timeout_seconds = 2.0
 
 [node name="ArenaTimeManager" parent="." instance=ExtResource("2_pymw2")]
 
@@ -31,6 +34,3 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 color = Color(0.654902, 0.627451, 0.627451, 1)
 script = ExtResource("1_qqccw")
-
-[node name="SushiPiece" parent="SushiTray" instance=ExtResource("5_skodi")]
-position = Vector2(-349, -430)

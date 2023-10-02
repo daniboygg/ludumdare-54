@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://05u1gs13inue"]
+
+[ext_resource type="Script" path="res://game_loop/new_ingredient_manager.gd" id="1_5d8xl"]
+
+[node name="NewIngredientManager" type="Node"]
+script = ExtResource("1_5d8xl")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 20.0
+autostart = true
