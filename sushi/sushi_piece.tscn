@@ -48,6 +48,7 @@ _data = {
 size = Vector2(64, 64)
 
 [node name="SushiPiece" type="CharacterBody2D"]
+texture_filter = 1
 position = Vector2(705, 362)
 script = ExtResource("1_kbsae")
 shape_definition = "xx|ox"

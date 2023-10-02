@@ -1,0 +1,28 @@
+[gd_scene load_steps=7 format=3 uid="uid://bnbdx23g60gw7"]
+
+[ext_resource type="Texture2D" uid="uid://bydpo2d46kh30" path="res://ui/notification.png" id="1_dqbkm"]
+[ext_resource type="Script" path="res://ui/notification.gd" id="2_x54cw"]
+[ext_resource type="Texture2D" uid="uid://b83qxk3x6ko3s" path="res://sushi/sushi_1.png" id="2_ycj84"]
+[ext_resource type="Texture2D" uid="uid://dnhp53riwvjre" path="res://sushi/sushi_2.png" id="4_myi0b"]
+[ext_resource type="Texture2D" uid="uid://6kps6i4p0a0r" path="res://sushi/sushi_3.png" id="5_71i0t"]
+[ext_resource type="Texture2D" uid="uid://c06dtay6ui6rg" path="res://sushi/sushi_4.png" id="6_7rh2w"]
+
+[node name="Notification" type="TextureRect"]
+texture_filter = 1
+offset_right = 192.0
+offset_bottom = 192.0
+texture = ExtResource("1_dqbkm")
+stretch_mode = 4
+script = ExtResource("2_x54cw")
+sushi_images = Array[Texture2D]([ExtResource("2_ycj84"), ExtResource("4_myi0b"), ExtResource("5_71i0t"), ExtResource("6_7rh2w")])
+
+[node name="SushiPiece" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ycj84")
+expand_mode = 2
+stretch_mode = 3

@@ -2,14 +2,21 @@ extends CanvasLayer
 
 @export var arena_time_manager: Node
 @onready var time_label = %TimeLabel
-@onready var panel_container = %Panel
+@onready var panel_container = %NotificationPanel
 @onready var animation_player = $AnimationPlayer
+
+@onready var table_color = %TableColor
+@onready var table = %Table
+
+var notificaton_scene = preload("res://ui/notification.tscn")
 
 
 func _ready():
 	Global.new_ingredient.connect(on_new_ingredient)
 	for child in panel_container.get_children():
 		panel_container.remove_child(child)
+		
+	table_color.color = Color.SANDY_BROWN.darkened(0.55)
 
 
 func _process(_delta):
@@ -28,17 +35,23 @@ func format_seconds_to_string(seconds: float) -> String:
 	return ("%02d" % minutes) + ":" + ("%02d" % floor(remaining_seconds))
 
 
+var index = 0
+
 func on_new_ingredient():
-	var rect = ColorRect.new()
-	rect.custom_minimum_size.x = 200
-	rect.set_anchors_and_offsets_preset(Control.PRESET_LEFT_WIDE)
-	rect.position.x = get_viewport().size.x
-	var destination = Vector2(panel_container.get_child_count() * (200 + 20), rect.position.y)
+	var notification: Notification = notificaton_scene.instantiate()
 	
-	panel_container.add_child(rect)
+	var size = 192
+	notification.custom_minimum_size.x = size
+	notification.position.x = get_viewport().size.x
+	var destination = Vector2(panel_container.get_child_count() * size, notification.position.y)
+
+	panel_container.add_child(notification)
+	
+	notification.set_sushi_piece(index)
+	index = (index + 1) % 4
 	
 	var tween = create_tween()
-	tween.tween_property(rect, "position", destination, 0.3)\
+	tween.tween_property(notification, "position", destination, 0.3)\
 		.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	
 	

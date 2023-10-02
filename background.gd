@@ -19,7 +19,7 @@ func _ready():
 	var width := size.x
 	var height := size.y
 	
-	color = Color.SANDY_BROWN.darkened(0.6)
+	color = Color.SANDY_BROWN.darkened(0.55)
 	
 	cols = floor(width / Global.CELL_SIZE)
 	rows = floor(height / Global.CELL_SIZE)
@@ -41,13 +41,28 @@ func _ready():
 func _draw():
 	var real_width = cols *  Global.CELL_SIZE
 	var real_height = rows *  Global.CELL_SIZE
-	var grid_color = Color.SANDY_BROWN.darkened(0.8)
+	var grid_color = Color.SANDY_BROWN.darkened(0.7)
 	
-	for i in range(left_margin, cols *  Global.CELL_SIZE + left_margin + 1, Global.CELL_SIZE):
-		draw_line(Vector2(i, top_margin), Vector2(i, real_height + top_margin), grid_color, 1.0)
+	var small_width = 1
+	var big_width = 20
+	
+	var right_border = cols *  Global.CELL_SIZE + left_margin
+	for i in range(left_margin, right_border + 1, Global.CELL_SIZE):
+		if i == left_margin:
+			draw_line(Vector2(i - big_width / 2, top_margin), Vector2(i - big_width / 2, real_height + top_margin), grid_color, big_width)
+		elif i == right_border:
+			draw_line(Vector2(i + big_width / 2, top_margin), Vector2(i + big_width / 2, real_height + top_margin), grid_color, big_width)
+		else:
+			draw_line(Vector2(i, top_margin), Vector2(i, real_height + top_margin), grid_color, small_width)
 		
-	for i in range(top_margin, rows *  Global.CELL_SIZE + top_margin + 1, Global.CELL_SIZE):
-		draw_line(Vector2(left_margin, i), Vector2(real_width + left_margin, i), grid_color, 1.0)
+	var bottom_border =  rows *  Global.CELL_SIZE + top_margin
+	for i in range(top_margin, bottom_border + 1, Global.CELL_SIZE):
+		if i == round(top_margin):
+			draw_line(Vector2(left_margin - big_width, i - big_width / 2), Vector2(real_width + left_margin + big_width, i - big_width / 2), grid_color, big_width)
+		elif i ==  round(bottom_border):
+			draw_line(Vector2(left_margin - big_width, i + big_width / 2), Vector2(real_width + left_margin + big_width, i + big_width / 2), grid_color, big_width)
+		else:
+			draw_line(Vector2(left_margin, i), Vector2(real_width + left_margin, i), grid_color, small_width)
 
 
 func on_piece_placed():

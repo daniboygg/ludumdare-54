@@ -2,7 +2,7 @@ extends Node
 
 signal new_ingredient
 
-const CELL_SIZE := 64*2
+const CELL_SIZE := 64*3
 const IMAGE_CELL_SIZE := 64
 
 const SUSHI_SHAPES = [
