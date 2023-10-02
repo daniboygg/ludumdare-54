@@ -73,6 +73,7 @@ offset_bottom = 40.0
 
 [node name="ColorRect" type="ColorRect" parent="ColorRect/ShadowLayer"]
 custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
 offset_right = 64.0
 offset_bottom = 64.0
 pivot_offset = Vector2(32, 32)
@@ -81,6 +82,7 @@ metadata/_edit_lock_ = true
 
 [node name="ColorRect2" type="ColorRect" parent="ColorRect/ShadowLayer"]
 custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
 offset_left = 64.0
 offset_right = 128.0
 offset_bottom = 64.0

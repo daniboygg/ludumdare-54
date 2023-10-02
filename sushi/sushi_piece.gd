@@ -44,12 +44,12 @@ func _process(delta):
 	if timer.is_stopped():
 		var movement_vector := get_movement_vector()
 		
-		if position.x <= left_margin && movement_vector.x == -1:
+		if round(position.x) <= left_margin && movement_vector.x == -1:
 			movement_vector.x = 0
 		if position.x >= (parent_width - Global.CELL_SIZE * piece_width()) && movement_vector.x == 1:
 			movement_vector.x = 0	
 		
-		if position.y <= top_margin && movement_vector.y == -1:
+		if round(position.y) <= top_margin && movement_vector.y == -1:
 			movement_vector.y = 0
 		if position.y >= (parent_height - Global.CELL_SIZE * piece_height()) && movement_vector.y == 1:
 			movement_vector.y = 0
