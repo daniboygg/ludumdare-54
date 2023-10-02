@@ -1,0 +1,115 @@
+[gd_scene load_steps=10 format=3 uid="uid://cmj57an5gr7uh"]
+
+[ext_resource type="Script" path="res://sushi/sushi_piece.gd" id="1_kbsae"]
+[ext_resource type="Texture2D" uid="uid://b83qxk3x6ko3s" path="res://sushi/sushi_1.png" id="2_34lqy"]
+[ext_resource type="Texture2D" uid="uid://dnhp53riwvjre" path="res://sushi/sushi_2.png" id="2_cgmuv"]
+[ext_resource type="Texture2D" uid="uid://6kps6i4p0a0r" path="res://sushi/sushi_3.png" id="4_7thxg"]
+[ext_resource type="Texture2D" uid="uid://c06dtay6ui6rg" path="res://sushi/sushi_4.png" id="4_u4x7f"]
+
+[sub_resource type="Animation" id="Animation_7y5cl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_djnoh"]
+resource_name = "wrong_placement"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0872665, 0.0, -0.0872665, 0.0, 0.0872665, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dldq3"]
+_data = {
+"RESET": SubResource("Animation_7y5cl"),
+"wrong_placement": SubResource("Animation_djnoh")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_grrtx"]
+size = Vector2(64, 64)
+
+[node name="SushiPiece" type="CharacterBody2D"]
+position = Vector2(705, 362)
+script = ExtResource("1_kbsae")
+shape_definition = "xx|ox"
+images = Array[Texture2D]([ExtResource("2_34lqy"), ExtResource("2_cgmuv"), ExtResource("4_7thxg"), ExtResource("4_u4x7f")])
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_dldq3")
+}
+
+[node name="ColorRect" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset = Vector2(32, 32)
+color = Color(0.25098, 0.0941176, 0.0941176, 1)
+metadata/_edit_lock_ = true
+
+[node name="ShadowLayer" type="Control" parent="ColorRect"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect/ShadowLayer"]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset = Vector2(32, 32)
+color = Color(0.25098, 0.0941176, 0.0941176, 1)
+metadata/_edit_lock_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="ColorRect/ShadowLayer"]
+custom_minimum_size = Vector2(64, 64)
+offset_left = 64.0
+offset_right = 128.0
+offset_bottom = 64.0
+pivot_offset = Vector2(32, 32)
+color = Color(0.25098, 0.0941176, 0.0941176, 1)
+metadata/_edit_lock_ = true
+
+[node name="OverLayer" type="Control" parent="ColorRect"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SushiLayer" type="Control" parent="ColorRect"]
+anchors_preset = 0
+offset_left = 64.0
+offset_top = 32.0
+offset_right = 64.0
+offset_bottom = 32.0
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorRect/SushiLayer"]
+texture = ExtResource("2_cgmuv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(32, 32)
+shape = SubResource("RectangleShape2D_grrtx")
+metadata/_edit_lock_ = true
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.07
+one_shot = true
+autostart = true
