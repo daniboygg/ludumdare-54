@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://2hdqlrcfs6y1"]
+[gd_scene load_steps=14 format=3 uid="uid://2hdqlrcfs6y1"]
 
 [ext_resource type="Script" path="res://ui/ui.gd" id="1_ldx5j"]
 [ext_resource type="Texture2D" uid="uid://b83qxk3x6ko3s" path="res://sushi/sushi_1.png" id="2_04w6v"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dnhp53riwvjre" path="res://sushi/sushi_2.png" id="3_aq7a2"]
 [ext_resource type="Texture2D" uid="uid://c06dtay6ui6rg" path="res://sushi/sushi_4.png" id="4_3vnqb"]
 [ext_resource type="Texture2D" uid="uid://6kps6i4p0a0r" path="res://sushi/sushi_3.png" id="4_8rrdo"]
+[ext_resource type="Theme" uid="uid://cuh0l581t1f8j" path="res://ui/theme.tres" id="8_k8t2n"]
 
 [sub_resource type="Animation" id="Animation_jn1qo"]
 length = 0.001
@@ -93,6 +94,14 @@ _data = {
 "wiggle": SubResource("Animation_rnwko")
 }
 
+[sub_resource type="InputEventKey" id="InputEventKey_e35g5"]
+device = -1
+keycode = 71
+unicode = 103
+
+[sub_resource type="Shortcut" id="Shortcut_vpbti"]
+events = [SubResource("InputEventKey_e35g5")]
+
 [node name="UI" type="CanvasLayer"]
 script = ExtResource("1_ldx5j")
 
@@ -165,7 +174,6 @@ layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer"]
 layout_mode = 2
-alignment = 2
 
 [node name="Control" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer/VBoxContainer"]
 layout_mode = 2
@@ -174,16 +182,13 @@ size_flags_vertical = 0
 [node name="TimeLabel" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer/VBoxContainer/Control"]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 1.0
 offset_left = -150.0
-offset_top = -106.0
 offset_right = 150.0
+offset_bottom = 140.0
 grow_horizontal = 2
-grow_vertical = 0
 pivot_offset = Vector2(150, 53)
 theme_override_colors/font_outline_color = Color(0.196078, 0.305882, 0.423529, 1)
 theme_override_constants/outline_size = 20
@@ -265,10 +270,27 @@ color = Color(1, 1, 1, 0)
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer3"]
 layout_mode = 2
 theme_override_constants/separation = 30
-alignment = 1
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer3/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.196078, 0.305882, 0.423529, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 50
+text = "Money:"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer3/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.196078, 0.305882, 0.423529, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 45
+text = "$ 0.00"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer3/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.196078, 0.305882, 0.423529, 1)
+theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 50
 text = "Delivered:
 0"
@@ -277,5 +299,7 @@ horizontal_alignment = 1
 [node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer3/VBoxContainer"]
 layout_mode = 2
 focus_mode = 0
+theme = ExtResource("8_k8t2n")
 theme_override_font_sizes/font_size = 50
-text = "Deliver"
+shortcut = SubResource("Shortcut_vpbti")
+text = "[G] Deliver"
