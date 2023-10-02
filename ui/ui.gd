@@ -2,8 +2,10 @@ extends CanvasLayer
 
 @export var arena_time_manager: Node
 @onready var time_label = %TimeLabel
+@onready var add_time: Label = %AddTime
+
 @onready var panel_container = %NotificationPanel
-@onready var animation_player = $AnimationPlayer
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 @onready var table_color = %TableColor
 @onready var table = %Table
@@ -14,6 +16,7 @@ var notificaton_scene = preload("res://ui/notification.tscn")
 func _ready():
 	Global.new_ingredient.connect(on_new_ingredient)
 	Global.sushi_placed.connect(on_sushi_placed)
+	Global.added_time.connect(on_added_time)
 	
 	for child in panel_container.get_children():
 		panel_container.remove_child(child)
@@ -78,4 +81,7 @@ func draw_notifications(animate_last: bool):
 		notification.set_sushi_piece(piece_index)
 		
 		
+func on_added_time(more_time: float):
+	add_time.text = "+%d" % int(more_time)
+	animation_player.play("add_time")
 

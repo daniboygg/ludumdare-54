@@ -71,14 +71,26 @@ func on_piece_placed():
 				sushi_piece.position.x + col * Global.CELL_SIZE + 1,
 				sushi_piece.position.y + row * Global.CELL_SIZE + 1,
 			))
-			if sushi_piece.shape[row][col] && cells[checking_position.x][checking_position.y]:
-				sushi_piece.play_wrong_place_animation()
-				return
+			if sushi_piece.shape[row][col]:
+				if checking_position.x < 0 or checking_position.x >= rows:
+					sushi_piece.play_wrong_place_animation()
+					return
+					
+				if checking_position.y < 0 or checking_position.y >= cols:
+					sushi_piece.play_wrong_place_animation()
+					return
+				
+				if cells[checking_position.x][checking_position.y]:
+					sushi_piece.play_wrong_place_animation()
+					return
 		
 	
 	sushi_piece.place_piece()
 	Global.sushis_placed.append(sushi_piece)
-	Global.sushi_placed.emit(sushi_piece)
+	var found = Global.pending_sushi_pieces.find(sushi_piece.shape_definition)
+	if found != -1:
+		Global.placed_sushi_requested.emit()
+	Global.sushi_placed.emit(sushi_piece)	
 	
 	for row in len(sushi_piece.shape):
 		for col in len(sushi_piece.shape[row]):

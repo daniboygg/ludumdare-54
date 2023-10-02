@@ -17,5 +17,9 @@ func get_time_elapsed():
 	return timer.time_left
 
 
+func add_time(seconds: float):
+	timer.start(timer.time_left + seconds)
+	
+
 func on_timer_timeout():
 	timeout.emit()
