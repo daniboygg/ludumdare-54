@@ -19,17 +19,3 @@ const SUSHI_SHAPES: Array[String] = [
 var sushi_piece: SushiPiece = null
 var pending_sushi_pieces: Array[String] = []
 var sushis_placed: Array[SushiPiece] = [] 
-
-
-func _ready():
-	new_ingredient.connect(on_new_ingredient)
-	sushi_placed.connect(on_sushi_placed)
-	
-	
-
-func on_new_ingredient(sushi: SushiPiece):
-	pass
-
-
-func on_sushi_placed(sushi: SushiPiece):
-	pass

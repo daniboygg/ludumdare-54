@@ -82,6 +82,7 @@ func create_sushi_piece():
 		for col_index in len(row):
 			row_shape.append(row[col_index] == "x")
 		shape.append(row_shape)
+	sushi_layer.rotation = 0
 
 func get_movement_vector() -> Vector2:
 	var x_movement = Input.get_action_raw_strength("ui_right") - Input.get_action_raw_strength("ui_left")
