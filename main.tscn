@@ -35,5 +35,3 @@ cols = 9
 piece = NodePath("Piece")
 
 [node name="Piece" parent="GridContainer/Grid" instance=ExtResource("6_oeluk")]
-direction = 0
-piece_size = 128

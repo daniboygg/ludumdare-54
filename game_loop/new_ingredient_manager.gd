@@ -1,8 +1,12 @@
+class_name NewIngredientManager
 extends Node
 
 @export var timeout_seconds: float = 5
 
 @onready var timer = $Timer
+
+var rows: int
+var cols: int
 
 
 func _ready():
@@ -11,10 +15,18 @@ func _ready():
 	timer.start()
 	
 	
+func generate_play():
+	var grid = []
+	for row in rows:
+		var row_grid = []
+		for col in cols:
+			row_grid.append(false)
+		grid.append(row_grid)
+	
+	
 func on_timeout():
-	pass
-#	var new_index = randi_range(0, len(Global.SUSHI_SHAPES) - 1)
-#	Global.pending_sushi_pieces.append(Global.SUSHI_SHAPES[new_index])
-#
-#	Global.new_ingredient.emit(new_index)
-#	timer.start()
+	var new_index = randi_range(0, len(Global.shapes) - 1)
+	Global.pending_sushi_pieces.append(Global.shapes[new_index])
+
+	Global.new_piece.emit(new_index)
+	timer.start()

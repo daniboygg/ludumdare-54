@@ -1,4 +1,5 @@
 @tool
+class_name Grid
 extends Node2D
 
 @export var rows := 3:
@@ -31,12 +32,6 @@ var pieces_placed: Array[Piece] = []
 var grid_matrix: Array = []
 var cur_scene_index = 0
 
-var shapes = [
-	load("res://piece/one.tres"),
-	load("res://piece/bar2.tres"),
-	load("res://piece/l_mini.tres"),
-	load("res://piece/square.tres"),
-]
 
 func _ready():	
 	create_occupation_matrix()
@@ -66,8 +61,8 @@ func _process(delta):
 			piece.show_wrong_place()
 			
 	if Input.is_action_just_pressed("ui_change_piece"):
-		cur_scene_index = (cur_scene_index + 1) % len(shapes)
-		var shape = shapes[cur_scene_index]
+		cur_scene_index = (cur_scene_index + 1) % len(Global.shapes)
+		var shape = Global.shapes[cur_scene_index]
 		piece.positions = shape
 		piece.draw()
 		

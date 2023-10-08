@@ -1,16 +1,21 @@
 extends Node
 
+@onready var new_ingredient_manager: NewIngredientManager = $NewIngredientManager
 @onready var arena_time_manager = $ArenaTimeManager
+@onready var grid: Grid = $GridContainer/Grid
 
 
 func _ready():
 	arena_time_manager.timeout.connect(on_timeout)
 	Global.placed_sushi_requested.connect(on_placed_sushi_requested)
+	
+	new_ingredient_manager.rows = grid.rows
+	new_ingredient_manager.cols = grid.cols
 
 
 func _process(delta):
 	if Input.is_action_just_pressed("ui_create_ingredient"):
-		Global.new_ingredient.emit(null)
+		Global.new_piece.emit(randi_range(0, len(Global.shapes) - 1))
 	
 	
 func on_timeout():

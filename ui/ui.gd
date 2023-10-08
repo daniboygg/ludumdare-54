@@ -14,7 +14,7 @@ var notificaton_scene = preload("res://ui/notification.tscn")
 
 
 func _ready():
-	Global.new_ingredient.connect(on_new_ingredient)
+	Global.new_piece.connect(on_new_piece)
 	Global.sushi_placed.connect(on_sushi_placed)
 	Global.added_time.connect(on_added_time)
 	
@@ -42,7 +42,7 @@ func format_seconds_to_string(seconds: float) -> String:
 
 var current_index := 0
 
-func on_new_ingredient(index: int):
+func on_new_piece(index: int):
 	draw_notifications(true)
 	
 
@@ -63,7 +63,7 @@ func draw_notifications(animate_last: bool):
 	
 	for i in len(Global.pending_sushi_pieces):
 		var piece = Global.pending_sushi_pieces[i]
-		var piece_index = Global.SUSHI_SHAPES.find(piece)
+		var piece_index = Global.shapes.find(piece)
 		
 		var notification := notificaton_scene.instantiate() as Notification
 		notification.custom_minimum_size.x = size
