@@ -11,6 +11,7 @@ const SPRITE_GRID_SIZE := 64
 @onready var graphics = $Graphics
 @onready var background_squares = $Graphics/BackgroundSquares
 @onready var sprite_2d: Sprite2D = $Graphics/Sprite2D
+@onready var animation_player = $AnimationPlayer
 
 var is_selected := false
 
@@ -40,6 +41,10 @@ func deselect():
 	is_selected = false
 	draw()
 	
+
+func show_wrong_place():
+	animation_player.play('wrong_place')
+
 	
 func children_position(initial_pos: Vector2i = Vector2i.ZERO) -> Array[Vector2i]:
 	var new_positions: Array[Vector2i] = []

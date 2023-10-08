@@ -63,7 +63,7 @@ func _process(delta):
 			piece.deselect()
 			draw_grid()
 		else:
-			print("Cannot place piece here")
+			piece.show_wrong_place()
 			
 	if Input.is_action_just_pressed("ui_change_piece"):
 		cur_scene_index = (cur_scene_index + 1) % len(shapes)
