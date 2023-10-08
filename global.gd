@@ -1,7 +1,7 @@
 extends Node
 
-signal new_piece(shape_index: int)
-signal sushi_placed(SushiPiece)
+signal new_piece()
+signal sushi_placed(piece: Piece)
 signal placed_sushi_requested
 signal added_time(float)
 

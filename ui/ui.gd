@@ -40,19 +40,16 @@ func format_seconds_to_string(seconds: float) -> String:
 	return ("%02d" % minutes) + ":" + ("%02d" % floor(remaining_seconds))
 
 
-var current_index := 0
-
-func on_new_piece(index: int):
+func on_new_piece():
 	draw_notifications(true)
 	
 
-func on_sushi_placed(sushi: Piece):
-	pass
-#	var found := Global.pending_sushi_pieces.find(sushi.shape_definition)
-#	if found != -1:
-#		Global.pending_sushi_pieces.remove_at(found)
-#
-#	draw_notifications(false)
+func on_sushi_placed(piece: Piece):
+	var found := Global.pending_sushi_pieces.find(piece.positions)
+	if found != -1:
+		Global.pending_sushi_pieces.remove_at(found)
+
+	draw_notifications(false)
 	
 	
 func draw_notifications(animate_last: bool):

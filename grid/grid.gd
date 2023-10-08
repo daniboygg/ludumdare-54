@@ -53,6 +53,7 @@ func _process(delta):
 			piece.select()
 			pieces_placed.append(piece)
 			piece.reparent(placed_pieces_container)
+			Global.sushi_placed.emit(piece)
 			piece = piece.duplicate() as Piece
 			add_child(piece)
 			piece.deselect()

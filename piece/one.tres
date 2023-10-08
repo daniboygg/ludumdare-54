@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b83qxk3x6ko3s" path="res://piece/sushi_1.png" id="2_1803d"]
 
 [resource]
+resource_name = "one"
 script = ExtResource("1_hb2jy")
 shape_positions = {
 0: [Vector2i(0, 0)],
