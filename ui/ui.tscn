@@ -73,7 +73,7 @@ tracks/4/keys = {
 
 [sub_resource type="Animation" id="Animation_yrpj0"]
 resource_name = "add_time"
-length = 0.3
+length = 0.4
 step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -82,7 +82,7 @@ tracks/0/path = NodePath("../AddTime:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.3),
+"times": PackedFloat32Array(0, 0.05, 0.4),
 "transitions": PackedFloat32Array(1, 2.2974, 1),
 "update": 0,
 "values": [Vector2(85.4999, -53), Vector2(85.5, 70), Vector2(85.5, -200)]
@@ -94,7 +94,7 @@ tracks/1/path = NodePath("../AddTime:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.3),
+"times": PackedFloat32Array(0, 0.05, 0.4),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1.5, 1.5), Vector2(0.5, 0.5)]
@@ -106,7 +106,7 @@ tracks/2/path = NodePath("../AddTime:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.3),
+"times": PackedFloat32Array(0, 0.4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -266,10 +266,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 85.4999
+offset_left = -64.5001
 offset_top = -53.0
-offset_right = 214.5
-offset_bottom = 53.0
+offset_right = 64.5
+offset_bottom = 53.0001
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(67.5001, 48)
@@ -298,13 +298,13 @@ theme_override_constants/separation = 10
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
+theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_bottom = 20
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer2/Table/MarginContainer"]
 layout_mode = 2
-theme_override_constants/separation = -15
+theme_override_constants/separation = 20
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer2/Table/MarginContainer/VBoxContainer"]
 layout_mode = 2
