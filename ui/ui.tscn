@@ -70,6 +70,18 @@ tracks/4/keys = {
 "update": 0,
 "values": [Vector2(1, 1)]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("%MoneyLabel:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_yrpj0"]
 resource_name = "add_time"
@@ -258,7 +270,6 @@ horizontal_alignment = 1
 
 [node name="AddTime" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer/VBoxContainer/Panel"]
 unique_name_in_owner = true
-visible = false
 modulate = Color(0.678431, 0.831373, 0.670588, 1)
 layout_mode = 1
 anchors_preset = 8
@@ -387,19 +398,11 @@ theme_override_font_sizes/font_size = 50
 text = "Money:"
 horizontal_alignment = 1
 
-[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer3/VBoxContainer"]
+[node name="MoneyLabel" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer3/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.196078, 0.305882, 0.423529, 1)
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 45
 text = "$ 0.00"
-horizontal_alignment = 1
-
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer3/VBoxContainer"]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0.196078, 0.305882, 0.423529, 1)
-theme_override_constants/outline_size = 20
-theme_override_font_sizes/font_size = 50
-text = "Delivered:
-0"
 horizontal_alignment = 1

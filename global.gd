@@ -4,8 +4,10 @@ signal new_piece()
 signal sushi_placed(piece: Piece)
 signal placed_sushi_requested
 signal added_time(float)
+signal added_money(float)
 
 var pending_sushi_pieces: Array[PieceShape] = []
+var money := 0.0
 
 var shapes = [
 	load("res://piece/one.tres"),

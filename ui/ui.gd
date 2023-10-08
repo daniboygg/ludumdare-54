@@ -3,6 +3,7 @@ extends CanvasLayer
 @export var arena_time_manager: Node
 @onready var time_label = %TimeLabel
 @onready var add_time: Label = %AddTime
+@onready var money_label: Label = %MoneyLabel
 
 @onready var panel_container = %NotificationPanel
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -17,6 +18,7 @@ func _ready():
 	Global.new_piece.connect(on_new_piece)
 	Global.sushi_placed.connect(on_sushi_placed)
 	Global.added_time.connect(on_added_time)
+	Global.added_money.connect(on_added_money)
 	
 	for child in panel_container.get_children():
 		panel_container.remove_child(child)
@@ -83,4 +85,12 @@ func draw_notifications(animate_last: bool):
 func on_added_time(more_time: float):
 	add_time.text = "+%d" % int(more_time)
 	animation_player.play("add_time")
-
+	
+func on_added_money(more_money: float):
+	var tween = create_tween()
+	tween.tween_method(set_money_label, Global.money, Global.money + more_money, 0.3)
+	
+	
+func set_money_label(money: float):
+	money_label.text = "$ %.2f" % money
+	

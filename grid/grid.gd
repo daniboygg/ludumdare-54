@@ -2,7 +2,7 @@
 class_name Grid
 extends Node2D
 
-signal tray_full
+signal deliver_tray
 
 @export var rows := 3:
 	set(new_rows):
@@ -44,6 +44,10 @@ func _process(delta):
 	if Engine.is_editor_hint():
 		return 
 		
+	if Input.is_action_just_pressed("ui_deliver_tray"):
+		piece.hide()
+		deliver_tray.emit()
+		
 	if Input.is_action_just_pressed("ui_rotate"):
 		piece.rotate_piece()
 		
@@ -62,7 +66,7 @@ func _process(delta):
 			draw_grid()
 			if is_grid_full():
 				piece.hide()
-				tray_full.emit()
+				deliver_tray.emit()
 		else:
 			piece.show_wrong_place()
 			
