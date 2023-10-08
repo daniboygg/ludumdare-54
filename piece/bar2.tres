@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="PieceShape" load_steps=3 format=3 uid="uid://caegyhtji3r8u"]
 
 [ext_resource type="Script" path="res://piece/piece_shape.gd" id="1_oadca"]
-[ext_resource type="Texture2D" uid="uid://dnhp53riwvjre" path="res://piece/sushi_2.png" id="2_ijyjo"]
+[ext_resource type="Texture2D" uid="uid://c5utcgvbqv0vj" path="res://piece/sushi_2.png" id="2_ijyjo"]
 
 [resource]
 resource_name = "bar2"
