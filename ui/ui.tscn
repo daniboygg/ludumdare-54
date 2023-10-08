@@ -317,11 +317,6 @@ theme_override_font_sizes/font_size = 20
 text = "[Q] Change 
 sushi piece"
 
-[node name="TextureRect3" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer2/Table/MarginContainer/VBoxContainer/HBoxContainer"]
-layout_mode = 2
-texture = ExtResource("4_3vnqb")
-stretch_mode = 3
-
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer2/Table/MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 texture = ExtResource("2_04w6v")
@@ -338,6 +333,11 @@ stretch_mode = 3
 layout_mode = 2
 texture = ExtResource("4_8rrdo")
 expand_mode = 2
+stretch_mode = 3
+
+[node name="TextureRect3" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer2/Table/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("4_3vnqb")
 stretch_mode = 3
 
 [node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer2/Table/MarginContainer/VBoxContainer/HBoxContainer"]

@@ -4,6 +4,21 @@
 [ext_resource type="Resource" uid="uid://bf4daat30en0x" path="res://piece/l_mini.tres" id="2_5n41m"]
 [ext_resource type="Texture2D" uid="uid://6kps6i4p0a0r" path="res://piece/sushi_3.png" id="2_bq6je"]
 
+[sub_resource type="Animation" id="Animation_gjamj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Graphics/Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
 [sub_resource type="Animation" id="Animation_pqktj"]
 resource_name = "wrong_place"
 length = 0.3
@@ -19,21 +34,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [0.0, 0.174533, 0.0, -0.174533, 0.0, 0.174533, 0.0]
-}
-
-[sub_resource type="Animation" id="Animation_gjamj"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Graphics/Sprite2D:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_pqs6k"]

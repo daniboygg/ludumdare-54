@@ -15,11 +15,16 @@ const SPRITE_GRID_SIZE := 64
 
 var is_selected := false
 
+var tween: Tween
+
 func _ready():
 	draw()
 		
 
 func rotate_piece():
+	if tween && tween.is_running():
+		return
+		
 	match direction:
 		Direction.UP:
 			direction = Direction.RIGHT
@@ -43,7 +48,17 @@ func deselect():
 	
 
 func show_wrong_place():
-	animation_player.play('wrong_place')
+	if tween:
+		tween.kill()
+	tween = create_tween()
+	var original_rotation = rotation_per_direction()
+	var anim_rotation = PI / 10
+	tween.tween_property(sprite_2d, 'rotation', original_rotation + anim_rotation, 0.05).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(sprite_2d, 'rotation', original_rotation, 0.05).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(sprite_2d, 'rotation', original_rotation - anim_rotation, 0.05).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(sprite_2d, 'rotation', original_rotation, 0.05).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(sprite_2d, 'rotation', original_rotation + anim_rotation, 0.05).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(sprite_2d, 'rotation', original_rotation, 0.05).set_trans(Tween.TRANS_CUBIC)
 
 	
 func children_position(initial_pos: Vector2i = Vector2i.ZERO) -> Array[Vector2i]:
@@ -62,15 +77,7 @@ func draw():
 	var piece_width = positions.get_width(direction)
 	sprite_2d.scale = Vector2.ONE * piece_size / SPRITE_GRID_SIZE
 	sprite_2d.position = Vector2(piece_size * piece_width / 2, piece_size * piece_height / 2) 
-	match direction:
-		Direction.UP:
-			sprite_2d.rotation = 0
-		Direction.RIGHT:
-			sprite_2d.rotation = PI / 2
-		Direction.DOWN:
-			sprite_2d.rotation = PI 
-		Direction.LEFT:
-			sprite_2d.rotation = 3 * PI / 2
+	sprite_2d.rotation = rotation_per_direction()
 		
 	for child in background_squares.get_children():
 		background_squares.remove_child(child)
@@ -89,3 +96,15 @@ func draw():
 	else:
 		graphics.position = Vector2(1, -1) * 10
 
+func rotation_per_direction():
+	match direction:
+		Direction.UP:
+			return 0
+		Direction.RIGHT:
+			return PI / 2
+		Direction.DOWN:
+			return PI 
+		Direction.LEFT:
+			return 3 * PI / 2
+	printerr('Direction not supported')
+	
