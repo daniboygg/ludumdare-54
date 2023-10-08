@@ -1,7 +1,6 @@
 extends Node
 
 @onready var arena_time_manager = $ArenaTimeManager
-@onready var sushi_tray = $SushiTray
 
 
 func _ready():

@@ -46,12 +46,13 @@ func on_new_ingredient(index: int):
 	draw_notifications(true)
 	
 
-func on_sushi_placed(sushi: SushiPiece):
-	var found := Global.pending_sushi_pieces.find(sushi.shape_definition)
-	if found != -1:
-		Global.pending_sushi_pieces.remove_at(found)
-		
-	draw_notifications(false)
+func on_sushi_placed(sushi: Piece):
+	pass
+#	var found := Global.pending_sushi_pieces.find(sushi.shape_definition)
+#	if found != -1:
+#		Global.pending_sushi_pieces.remove_at(found)
+#
+#	draw_notifications(false)
 	
 	
 func draw_notifications(animate_last: bool):

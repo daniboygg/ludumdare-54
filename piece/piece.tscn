@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://bnt2co0bphylj"]
+
+[ext_resource type="Script" path="res://piece/piece.gd" id="1_vn6d6"]
+[ext_resource type="Resource" uid="uid://bf4daat30en0x" path="res://piece/l_mini.tres" id="2_5n41m"]
+[ext_resource type="Texture2D" uid="uid://6kps6i4p0a0r" path="res://piece/sushi_3.png" id="2_bq6je"]
+
+[node name="Piece" type="Node2D"]
+script = ExtResource("1_vn6d6")
+positions = ExtResource("2_5n41m")
+
+[node name="Graphics" type="Node2D" parent="."]
+
+[node name="BackgroundSquares" type="Node2D" parent="Graphics"]
+
+[node name="Sprite2D" type="Sprite2D" parent="Graphics"]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("2_bq6je")

@@ -12,8 +12,9 @@ func _ready():
 	
 	
 func on_timeout():
-	var new_index = randi_range(0, len(Global.SUSHI_SHAPES) - 1)
-	Global.pending_sushi_pieces.append(Global.SUSHI_SHAPES[new_index])
-	
-	Global.new_ingredient.emit(new_index)
-	timer.start()
+	pass
+#	var new_index = randi_range(0, len(Global.SUSHI_SHAPES) - 1)
+#	Global.pending_sushi_pieces.append(Global.SUSHI_SHAPES[new_index])
+#
+#	Global.new_ingredient.emit(new_index)
+#	timer.start()

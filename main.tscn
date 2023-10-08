@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://dtiq3qoeo1pjc"]
+[gd_scene load_steps=7 format=3 uid="uid://dtiq3qoeo1pjc"]
 
 [ext_resource type="Script" path="res://main.gd" id="1_etph3"]
-[ext_resource type="Script" path="res://background.gd" id="1_qqccw"]
 [ext_resource type="PackedScene" uid="uid://cwy72p08fr6td" path="res://components/arena_time_manager.tscn" id="2_pymw2"]
 [ext_resource type="PackedScene" uid="uid://2hdqlrcfs6y1" path="res://ui/ui.tscn" id="2_ywivg"]
 [ext_resource type="PackedScene" uid="uid://05u1gs13inue" path="res://game_loop/new_ingredient_manager.tscn" id="3_s1g2f"]
+[ext_resource type="PackedScene" uid="uid://ccbk0xpw43icg" path="res://grid/grid.tscn" id="5_jlagd"]
+[ext_resource type="PackedScene" uid="uid://bnt2co0bphylj" path="res://piece/piece.tscn" id="6_oeluk"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_etph3")
@@ -18,19 +19,21 @@ timeout_seconds = 2.0
 
 [node name="ArenaTimeManager" parent="." instance=ExtResource("2_pymw2")]
 
-[node name="SushiTray" type="ColorRect" parent="."]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -611.0
-offset_top = -660.975
-offset_right = 611.0
-offset_bottom = -50.9749
-grow_horizontal = 2
-grow_vertical = 0
-size_flags_horizontal = 4
-size_flags_vertical = 4
-color = Color(0.654902, 0.627451, 0.627451, 1)
-script = ExtResource("1_qqccw")
+[node name="GridContainer" type="Node2D" parent="."]
+position = Vector2(384, 512)
+
+[node name="ColorRect" type="ColorRect" parent="GridContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(29.1841, 13.181)
+color = Color(0.262745, 0.184314, 0.0352941, 1)
+
+[node name="Grid" parent="GridContainer" node_paths=PackedStringArray("piece") instance=ExtResource("5_jlagd")]
+position = Vector2(8, 8)
+rows = 4
+cols = 9
+piece = NodePath("Piece")
+
+[node name="Piece" parent="GridContainer/Grid" instance=ExtResource("6_oeluk")]
+direction = 0
+piece_size = 128

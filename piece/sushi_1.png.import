@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6kps6i4p0a0r"
-path="res://.godot/imported/sushi_3.png-71191f5eef71937ff7f70696f0595ac3.ctex"
+uid="uid://b83qxk3x6ko3s"
+path="res://.godot/imported/sushi_1.png-02632e203b8bed0227a31cf2e44974fa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sushi/sushi_3.png"
-dest_files=["res://.godot/imported/sushi_3.png-71191f5eef71937ff7f70696f0595ac3.ctex"]
+source_file="res://piece/sushi_1.png"
+dest_files=["res://.godot/imported/sushi_1.png-02632e203b8bed0227a31cf2e44974fa.ctex"]
 
 [params]
 

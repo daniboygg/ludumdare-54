@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://ccbk0xpw43icg"]
+
+[ext_resource type="Script" path="res://grid/grid.gd" id="1_e564q"]
+
+[node name="Grid" type="Node2D"]
+script = ExtResource("1_e564q")
+
+[node name="MovementTimer" type="Timer" parent="."]
+wait_time = 0.09
+one_shot = true
+autostart = true
+
+[node name="BackgroundGrid" type="Node2D" parent="."]
+
+[node name="PlacedPiecesContainer" type="Node2D" parent="."]

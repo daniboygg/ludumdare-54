@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PieceShape" load_steps=3 format=3 uid="uid://c851yxwutkvwi"]
+
+[ext_resource type="Script" path="res://piece/piece_shape.gd" id="1_hb2jy"]
+[ext_resource type="Texture2D" uid="uid://b83qxk3x6ko3s" path="res://piece/sushi_1.png" id="2_1803d"]
+
+[resource]
+script = ExtResource("1_hb2jy")
+shape_positions = {
+0: [Vector2i(0, 0)],
+1: [Vector2i(0, 0)],
+2: [Vector2i(0, 0)],
+3: [Vector2i(0, 0)]
+}
+texture = ExtResource("2_1803d")

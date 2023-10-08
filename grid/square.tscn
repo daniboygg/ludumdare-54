@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://q7hlv65txatw"]
+
+[ext_resource type="Texture2D" uid="uid://djxpmi3olw4la" path="res://grid/square.png" id="1_rpn46"]
+
+[node name="Square" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_rpn46")
+offset = Vector2(64, 64)
