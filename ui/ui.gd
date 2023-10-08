@@ -47,6 +47,7 @@ func on_new_piece():
 func on_sushi_placed(piece: Piece):
 	var found := Global.pending_sushi_pieces.find(piece.positions)
 	if found != -1:
+		Global.placed_sushi_requested.emit()
 		Global.pending_sushi_pieces.remove_at(found)
 
 	draw_notifications(false)

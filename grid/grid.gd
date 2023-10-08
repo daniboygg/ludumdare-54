@@ -2,6 +2,8 @@
 class_name Grid
 extends Node2D
 
+signal tray_full
+
 @export var rows := 3:
 	set(new_rows):
 		rows = new_rows
@@ -29,7 +31,7 @@ extends Node2D
 var scene = preload("res://grid/square.tscn")
 
 var pieces_placed: Array[Piece] = []
-var grid_matrix: Array = []
+var occupation_matrix: Array = []
 var cur_scene_index = 0
 
 
@@ -49,7 +51,7 @@ func _process(delta):
 		var can_place := can_place()
 		if can_place:
 			for v in piece.children_position(get_piece_position_in_grid()):
-				grid_matrix[v.y][v.x] = true
+				occupation_matrix[v.y][v.x] = true
 			piece.select()
 			pieces_placed.append(piece)
 			piece.reparent(placed_pieces_container)
@@ -58,6 +60,9 @@ func _process(delta):
 			add_child(piece)
 			piece.deselect()
 			draw_grid()
+			if is_grid_full():
+				piece.hide()
+				tray_full.emit()
 		else:
 			piece.show_wrong_place()
 			
@@ -102,19 +107,19 @@ func draw_grid():
 
 
 func create_occupation_matrix():
-	grid_matrix = []
+	occupation_matrix = []
 	for i in range(rows):
 		var row = []
 		for j in range(cols):
 			row.append(false)
-		grid_matrix.append(row)
+		occupation_matrix.append(row)
 
 
 func can_place() -> bool:
 	for v in piece.children_position(get_piece_position_in_grid()):
 		if is_outside(v):
 			return false
-		if grid_matrix[v.y][v.x]:
+		if occupation_matrix[v.y][v.x]:
 			return false
 	return true
 	
@@ -135,3 +140,15 @@ func get_movement_vector() -> Vector2:
 	var x_movement = Input.get_action_raw_strength("ui_right") - Input.get_action_raw_strength("ui_left")
 	var y_movement = Input.get_action_raw_strength("ui_down") - Input.get_action_raw_strength("ui_up")
 	return Vector2(x_movement, y_movement)
+
+
+func is_grid_full() -> bool:
+	for row in rows:
+		var t = occupation_matrix[row].all(is_true)
+		if not t:
+			return false
+	return true
+
+
+func is_true(x): 
+	return x
