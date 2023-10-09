@@ -52,13 +52,14 @@ func show_wrong_place():
 		tween.kill()
 	tween = create_tween()
 	var original_rotation = rotation_per_direction()
-	var anim_rotation = PI / 10
-	tween.tween_property(sprite_2d, 'rotation', original_rotation + anim_rotation, 0.05).set_trans(Tween.TRANS_CUBIC)
-	tween.tween_property(sprite_2d, 'rotation', original_rotation, 0.05).set_trans(Tween.TRANS_CUBIC)
-	tween.tween_property(sprite_2d, 'rotation', original_rotation - anim_rotation, 0.05).set_trans(Tween.TRANS_CUBIC)
-	tween.tween_property(sprite_2d, 'rotation', original_rotation, 0.05).set_trans(Tween.TRANS_CUBIC)
-	tween.tween_property(sprite_2d, 'rotation', original_rotation + anim_rotation, 0.05).set_trans(Tween.TRANS_CUBIC)
-	tween.tween_property(sprite_2d, 'rotation', original_rotation, 0.05).set_trans(Tween.TRANS_CUBIC)
+	var anim_rotation = PI / 15
+	var time = 0.05
+	tween.tween_property(sprite_2d, 'rotation', original_rotation + anim_rotation, time).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(sprite_2d, 'rotation', original_rotation, time).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(sprite_2d, 'rotation', original_rotation - anim_rotation, time).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(sprite_2d, 'rotation', original_rotation, time).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(sprite_2d, 'rotation', original_rotation + anim_rotation, time).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(sprite_2d, 'rotation', original_rotation, time).set_trans(Tween.TRANS_CUBIC)
 
 	
 func children_position(initial_pos: Vector2i = Vector2i.ZERO) -> Array[Vector2i]:
