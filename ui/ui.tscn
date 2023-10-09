@@ -1,9 +1,9 @@
-[gd_scene load_steps=12 format=3 uid="uid://2hdqlrcfs6y1"]
+[gd_scene load_steps=14 format=3 uid="uid://2hdqlrcfs6y1"]
 
 [ext_resource type="Script" path="res://ui/ui.gd" id="1_ldx5j"]
 [ext_resource type="Texture2D" uid="uid://b83qxk3x6ko3s" path="res://piece/sushi_1.png" id="2_04w6v"]
 [ext_resource type="PackedScene" uid="uid://bnbdx23g60gw7" path="res://ui/notification.tscn" id="2_mnopq"]
-[ext_resource type="Texture2D" uid="uid://bdu4aye78ohl4" path="res://ui/marble.png" id="2_yk4rn"]
+[ext_resource type="Texture2D" uid="uid://dfa562y2vnp38" path="res://ui/chopsticks.png" id="3_7ta0m"]
 [ext_resource type="Texture2D" uid="uid://c5utcgvbqv0vj" path="res://piece/sushi_2.png" id="3_aq7a2"]
 [ext_resource type="Texture2D" uid="uid://c06dtay6ui6rg" path="res://piece/sushi_4.png" id="4_3vnqb"]
 [ext_resource type="Texture2D" uid="uid://6kps6i4p0a0r" path="res://piece/sushi_3.png" id="4_8rrdo"]
@@ -49,7 +49,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("../AddTime:position")
+tracks/3/path = NodePath("../Node2D/AddTime:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -61,7 +61,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("../AddTime:scale")
+tracks/4/path = NodePath("../Node2D/AddTime:scale")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -73,7 +73,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("%MoneyLabel:scale")
+tracks/5/path = NodePath("../MoneyLabel:scale")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -81,6 +81,18 @@ tracks/5/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../MoneyLabel:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_yrpj0"]
@@ -90,7 +102,7 @@ step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../AddTime:position")
+tracks/0/path = NodePath("../Node2D/AddTime:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -102,7 +114,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../AddTime:scale")
+tracks/1/path = NodePath("../Node2D/AddTime:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -114,7 +126,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("../AddTime:visible")
+tracks/2/path = NodePath("../Node2D/AddTime:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -164,39 +176,85 @@ tracks/2/keys = {
 "values": [Color(1, 1, 1, 1), Color(1, 0.45098, 0.45098, 1), Color(1, 1, 1, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_cob6b"]
+resource_name = "money_change_positive"
+length = 0.6
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../MoneyLabel:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(3, 3), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MoneyLabel:modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 2.54912, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.45098, 0.45098, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_0uiqr"]
+resource_name = "money_change_positive"
+length = 0.6
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../MoneyLabel:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(3, 3), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MoneyLabel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.45098, 1, 0.603922, 1), Color(1, 1, 1, 1)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ngtxx"]
 _data = {
 "RESET": SubResource("Animation_jn1qo"),
 "add_time": SubResource("Animation_yrpj0"),
+"money_change_negative": SubResource("Animation_cob6b"),
+"money_change_positive": SubResource("Animation_0uiqr"),
 "wiggle": SubResource("Animation_rnwko")
 }
 
 [node name="UI" type="CanvasLayer"]
+layer = -1
 script = ExtResource("1_ldx5j")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-root_node = NodePath("../MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer/VBoxContainer/Panel/TimeLabel")
+root_node = NodePath("../MoneyContainer/TimeLabel")
 libraries = {
 "": SubResource("AnimationLibrary_ngtxx")
 }
 
-[node name="ColorRect" type="ColorRect" parent="."]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextureRect" type="TextureRect" parent="."]
-modulate = Color(1, 1, 1, 0.8)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("2_yk4rn")
-
 [node name="MarginContainer" type="MarginContainer" parent="."]
+self_modulate = Color(1, 1, 1, 0)
 texture_filter = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -228,7 +286,7 @@ offset_bottom = 96.0
 grow_vertical = 2
 
 [node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
-self_modulate = Color(1, 0, 0, 0)
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -244,62 +302,15 @@ layout_mode = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer"]
 layout_mode = 2
 
-[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer/VBoxContainer"]
-modulate = Color(1, 1, 1, 0)
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_constants/separation = 50
-
-[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="TimeLabel" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer/VBoxContainer/Panel"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(150, 53)
-theme_override_colors/font_outline_color = Color(0.196078, 0.305882, 0.423529, 1)
-theme_override_constants/outline_size = 20
-theme_override_font_sizes/font_size = 100
-text = "00:30
-"
-horizontal_alignment = 1
-
-[node name="AddTime" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer/VBoxContainer/Panel"]
-unique_name_in_owner = true
-visible = false
-modulate = Color(0.678431, 0.831373, 0.670588, 1)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -64.5001
-offset_top = -53.0
-offset_right = 64.5
-offset_bottom = 53.0001
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(67.5001, 48)
-theme_override_colors/font_outline_color = Color(0.196078, 0.305882, 0.423529, 1)
-theme_override_constants/outline_size = 20
-theme_override_font_sizes/font_size = 75
-text = "+10"
-horizontal_alignment = 1
+texture = ExtResource("3_7ta0m")
 
 [node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer"]
+self_modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="TableColor" type="ColorRect" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer2"]
-unique_name_in_owner = true
-layout_mode = 2
-color = Color(0.709804, 0.52549, 0.482353, 0.305882)
 
 [node name="Table" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer2"]
 unique_name_in_owner = true
@@ -367,43 +378,82 @@ text = "[Space] Place sushi piece
 horizontal_alignment = 1
 
 [node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer2/Table"]
+modulate = Color(1, 1, 1, 0)
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_vertical = 3
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer2/Table/PanelContainer2"]
-layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
 
 [node name="PanelContainer3" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer"]
 self_modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer3"]
-layout_mode = 2
-color = Color(1, 1, 1, 0)
-
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer3"]
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer3/VBoxContainer"]
-layout_mode = 2
+[node name="MoneyContainer" type="Node2D" parent="."]
+position = Vector2(1656, 272)
+
+[node name="Label" type="Label" parent="MoneyContainer"]
+offset_left = -56.0
+offset_top = 128.0
+offset_right = 244.0
+offset_bottom = 200.0
+pivot_offset = Vector2(150, 36)
 theme_override_colors/font_outline_color = Color(0.196078, 0.305882, 0.423529, 1)
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 50
 text = "Money:"
 horizontal_alignment = 1
 
-[node name="MoneyLabel" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer3/VBoxContainer"]
+[node name="MoneyLabel" type="Label" parent="MoneyContainer"]
 unique_name_in_owner = true
-layout_mode = 2
+offset_left = -56.0
+offset_top = 224.0
+offset_right = 244.0
+offset_bottom = 290.0
+pivot_offset = Vector2(150, 33)
 theme_override_colors/font_outline_color = Color(0.196078, 0.305882, 0.423529, 1)
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 45
-text = "$ 0.00"
+text = "$ 30.00"
+horizontal_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="MoneyContainer"]
+unique_name_in_owner = true
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 260.0
+offset_bottom = 100.0
+pivot_offset = Vector2(150, 53)
+theme_override_colors/font_outline_color = Color(0.196078, 0.305882, 0.423529, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 100
+text = "00:30
+"
+horizontal_alignment = 1
+
+[node name="Node2D" type="Node2D" parent="MoneyContainer"]
+
+[node name="AddTime" type="Label" parent="MoneyContainer/Node2D"]
+unique_name_in_owner = true
+visible = false
+modulate = Color(0.678431, 0.831373, 0.670588, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 85.4999
+offset_top = -53.0
+offset_right = 214.5
+offset_bottom = 53.0001
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(67.5001, 48)
+theme_override_colors/font_outline_color = Color(0.196078, 0.305882, 0.423529, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 75
+text = "+10"
 horizontal_alignment = 1

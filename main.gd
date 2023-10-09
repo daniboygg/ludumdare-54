@@ -12,7 +12,7 @@ var grid_scene = preload("res://grid/grid.tscn")
 func _ready():
 	arena_time_manager.timeout.connect(on_timeout)
 	Global.placed_sushi_requested.connect(on_placed_sushi_requested)
-	grid.deliver_tray.connect(on_deliver_tray)
+	grid.delivered_tray.connect(on_delivered_tray)
 	
 	animation_player.animation_finished.connect(on_animation_finished)
 	
@@ -29,13 +29,13 @@ func on_timeout():
 	print("End of game")
 
 
-func on_deliver_tray():
+func on_delivered_tray():
 	animation_player.play("deliver_tray")
 	
 	
 func on_animation_finished(name):
 	if name == "deliver_tray":
-		
+		Global.deliver_tray_animation_end.emit()
 		animation_player.play("new_tray")
 		
 	if name == "new_tray":

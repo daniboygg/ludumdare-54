@@ -8,7 +8,6 @@ extends CanvasLayer
 @onready var panel_container = %NotificationPanel
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
-@onready var table_color = %TableColor
 @onready var table = %Table
 
 var notificaton_scene = preload("res://ui/notification.tscn")
@@ -23,8 +22,6 @@ func _ready():
 	for child in panel_container.get_children():
 		panel_container.remove_child(child)
 		
-	table_color.color = Color.SANDY_BROWN.darkened(0.55)
-
 
 func _process(_delta):
 	assert(arena_time_manager != null, "You must set an arena_time_manager")
@@ -81,7 +78,6 @@ func draw_notifications(animate_last: bool):
 		panel_container.add_child(notification)
 		notification.set_sushi_piece(piece_index)
 		
-		
 func on_added_time(more_time: float):
 	add_time.text = "+%d" % int(more_time)
 	animation_player.play("add_time")
@@ -89,8 +85,12 @@ func on_added_time(more_time: float):
 func on_added_money(more_money: float):
 	var tween = create_tween()
 	tween.tween_method(set_money_label, Global.money, Global.money + more_money, 0.3)
-	
-	
+	if more_money >= 0:
+		animation_player.play("money_change_positive")
+	else:
+		animation_player.play("money_change_negative")
+		
+		
 func set_money_label(money: float):
 	money_label.text = "$ %.2f" % money
 	

@@ -2,7 +2,7 @@
 class_name Grid
 extends Node2D
 
-signal deliver_tray
+signal delivered_tray
 
 @export var rows := 3:
 	set(new_rows):
@@ -35,7 +35,8 @@ var occupation_matrix: Array = []
 var cur_scene_index = 0
 
 
-func _ready():	
+func _ready():
+	Global.deliver_tray_animation_end.connect(on_deliver_tray_animation_end)
 	set_grid()
 	
 
@@ -44,9 +45,7 @@ func _process(delta):
 		return 
 		
 	if Input.is_action_just_pressed("ui_deliver_tray"):
-		calculate_grid_money()
-		deliver_tray.emit()
-		set_grid()
+		deliver_tray()
 		
 	if Input.is_action_just_pressed("ui_rotate"):
 		piece.rotate_piece()
@@ -65,8 +64,7 @@ func _process(delta):
 			piece.deselect()
 			draw_grid()
 			if is_grid_full():
-				piece.hide()
-				deliver_tray.emit()
+				deliver_tray()
 		else:
 			piece.show_wrong_place()
 			
@@ -88,13 +86,23 @@ func _process(delta):
 			piece.position = new_position
 		
 		movement_timer.start()
+		
+func on_deliver_tray_animation_end():
+	set_grid()
 	
+
+func deliver_tray():
+	calculate_grid_money()
+	piece.hide()
+	delivered_tray.emit()
+
 
 func set_grid():
 	for child in placed_pieces_container.get_children():
 		placed_pieces_container.remove_child(child)
 	pieces_placed = []
 	create_occupation_matrix()
+	piece.show()
 	draw_grid()
 
 

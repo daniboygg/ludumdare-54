@@ -6,6 +6,8 @@ signal placed_sushi_requested
 signal added_time(float)
 signal added_money(float)
 
+signal deliver_tray_animation_end
+
 var pending_sushi_pieces: Array[PieceShape] = []
 var money := 0.0
 

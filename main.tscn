@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://dtiq3qoeo1pjc"]
+[gd_scene load_steps=12 format=3 uid="uid://dtiq3qoeo1pjc"]
 
 [ext_resource type="Script" path="res://main.gd" id="1_etph3"]
 [ext_resource type="PackedScene" uid="uid://cwy72p08fr6td" path="res://components/arena_time_manager.tscn" id="2_pymw2"]
 [ext_resource type="PackedScene" uid="uid://2hdqlrcfs6y1" path="res://ui/ui.tscn" id="2_ywivg"]
 [ext_resource type="PackedScene" uid="uid://05u1gs13inue" path="res://game_loop/new_ingredient_manager.tscn" id="3_s1g2f"]
+[ext_resource type="Texture2D" uid="uid://bdu4aye78ohl4" path="res://ui/marble.png" id="4_t5oao"]
 [ext_resource type="PackedScene" uid="uid://ccbk0xpw43icg" path="res://grid/grid.tscn" id="5_jlagd"]
 [ext_resource type="PackedScene" uid="uid://bnt2co0bphylj" path="res://piece/piece.tscn" id="6_oeluk"]
 
@@ -107,15 +108,32 @@ libraries = {
 "": SubResource("AnimationLibrary_0jsje")
 }
 
-[node name="UI" parent="." node_paths=PackedStringArray("arena_time_manager") instance=ExtResource("2_ywivg")]
-layer = -1
-arena_time_manager = NodePath("../ArenaTimeManager")
-
 [node name="NewIngredientManager" parent="." instance=ExtResource("3_s1g2f")]
 timeout_seconds = 2.0
 
 [node name="ArenaTimeManager" parent="." instance=ExtResource("2_pymw2")]
 wait_time = 20.0
+
+[node name="TextureRect" type="TextureRect" parent="."]
+modulate = Color(0.968627, 0.968627, 0.968627, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_t5oao")
+
+[node name="UI" parent="." node_paths=PackedStringArray("arena_time_manager") instance=ExtResource("2_ywivg")]
+layer = 1
+arena_time_manager = NodePath("../ArenaTimeManager")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = 344.0
+offset_top = 232.0
+offset_right = 384.0
+offset_bottom = 272.0
+scale = Vector2(31.6007, 20.7756)
+color = Color(0.439216, 0.34902, 0.254902, 1)
 
 [node name="GridContainer" type="Node2D" parent="."]
 position = Vector2(384, 512)
