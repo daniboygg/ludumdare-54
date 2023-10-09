@@ -1,10 +1,10 @@
 extends Node
 
 @onready var new_ingredient_manager: NewIngredientManager = $NewIngredientManager
-@onready var arena_time_manager = $ArenaTimeManager
+@onready var arena_time_manager: ArenaTimeManager = $ArenaTimeManager
 @onready var grid_container: Node2D = $GridContainer
 @onready var grid: Grid = $GridContainer/Grid
-@onready var animation_player = $AnimationPlayer
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var grid_scene = preload("res://grid/grid.tscn")
 
@@ -32,28 +32,15 @@ func on_timeout():
 func on_deliver_tray():
 	animation_player.play("deliver_tray")
 	
+	
 func on_animation_finished(name):
 	if name == "deliver_tray":
-		var old_grid := grid
-		var new_grid := grid_scene.instantiate() as Grid
-		grid_container.add_child(new_grid)
-		new_grid.position = Vector2(8, 8)
-		new_grid.rows = old_grid.rows
-		new_grid.cols = old_grid.cols
 		
-		var more_money := 0.0
-		for row in grid.rows:
-			for col in grid.cols:
-				if grid.occupation_matrix[row][col]:
-					more_money += 0.2
-		Global.added_money.emit(more_money)
+		animation_player.play("new_tray")
 		
-		var new_piece := old_grid.piece.duplicate() as Piece
-		new_grid.add_child(new_piece)
-		new_piece.show()
-		new_grid.piece = new_piece
+	if name == "new_tray":
+		pass
 		
-		old_grid.queue_free()
 
 
 func on_placed_sushi_requested():

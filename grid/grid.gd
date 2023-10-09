@@ -36,8 +36,7 @@ var cur_scene_index = 0
 
 
 func _ready():	
-	create_occupation_matrix()
-	draw_grid()
+	set_grid()
 	
 
 func _process(delta):
@@ -45,8 +44,9 @@ func _process(delta):
 		return 
 		
 	if Input.is_action_just_pressed("ui_deliver_tray"):
-		piece.hide()
+		calculate_grid_money()
 		deliver_tray.emit()
+		set_grid()
 		
 	if Input.is_action_just_pressed("ui_rotate"):
 		piece.rotate_piece()
@@ -89,7 +89,24 @@ func _process(delta):
 		
 		movement_timer.start()
 	
-	
+
+func set_grid():
+	for child in placed_pieces_container.get_children():
+		placed_pieces_container.remove_child(child)
+	pieces_placed = []
+	create_occupation_matrix()
+	draw_grid()
+
+
+func create_occupation_matrix():
+	occupation_matrix = []
+	for i in range(rows):
+		var row = []
+		for j in range(cols):
+			row.append(false)
+		occupation_matrix.append(row)
+
+
 func draw_grid():
 	if background_grid == null:
 		return
@@ -110,15 +127,6 @@ func draw_grid():
 		piece.draw()
 
 
-func create_occupation_matrix():
-	occupation_matrix = []
-	for i in range(rows):
-		var row = []
-		for j in range(cols):
-			row.append(false)
-		occupation_matrix.append(row)
-
-
 func can_place() -> bool:
 	for v in piece.children_position(get_piece_position_in_grid()):
 		if is_outside(v):
@@ -126,6 +134,16 @@ func can_place() -> bool:
 		if occupation_matrix[v.y][v.x]:
 			return false
 	return true
+	
+
+func calculate_grid_money():
+	var more_money := 0.0
+	for row in rows:
+		for col in cols:
+			if occupation_matrix[row][col]:
+				more_money += 0.2
+	
+	Global.add_money(more_money)
 	
 
 func is_outside(v: Vector2i) -> bool:

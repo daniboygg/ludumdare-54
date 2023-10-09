@@ -15,3 +15,8 @@ var shapes = [
 	load("res://piece/l_mini.tres"),
 	load("res://piece/square.tres"),
 ]
+
+
+func add_money(more_money: float):
+	money += more_money
+	added_money.emit(money)
