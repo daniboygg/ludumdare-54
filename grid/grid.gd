@@ -27,6 +27,7 @@ signal delivered_tray
 @onready var movement_timer = $MovementTimer
 @onready var background_grid = $BackgroundGrid
 @onready var placed_pieces_container = $PlacedPiecesContainer
+@onready var random_stream_player_component = $RandomStreamPlayerComponent as RandomStreamPlayer
 
 var scene = preload("res://grid/square.tscn")
 
@@ -36,7 +37,8 @@ var cur_scene_index = 0
 
 
 func _ready():
-	Global.deliver_tray_animation_end.connect(on_deliver_tray_animation_end)
+	if not Engine.is_editor_hint():
+		Global.deliver_tray_animation_end.connect(on_deliver_tray_animation_end)
 	set_grid()
 	
 
@@ -83,17 +85,21 @@ func _process(delta):
 			if is_outside(v):
 				can_move = false
 		if can_move:
+			if new_position != piece.position:
+				random_stream_player_component.play_random()
 			piece.position = new_position
 		
 		movement_timer.start()
-		
+
+
 func on_deliver_tray_animation_end():
 	set_grid()
 	
 
 func deliver_tray():
 	calculate_grid_money()
-	piece.hide()
+	if not Engine.is_editor_hint():
+		piece.hide()
 	delivered_tray.emit()
 
 
@@ -102,7 +108,8 @@ func set_grid():
 		placed_pieces_container.remove_child(child)
 	pieces_placed = []
 	create_occupation_matrix()
-	piece.show()
+	if not Engine.is_editor_hint():
+		piece.show()
 	draw_grid()
 
 

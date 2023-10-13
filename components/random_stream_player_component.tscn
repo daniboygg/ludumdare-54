@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://7fjitqpsw5ak"]
+
+[ext_resource type="Script" path="res://components/random_stream_player_component.gd" id="1_xtlwm"]
+
+[node name="RandomStreamPlayerComponent" type="AudioStreamPlayer"]
+script = ExtResource("1_xtlwm")
