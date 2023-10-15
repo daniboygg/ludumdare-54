@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bydpo2d46kh30" path="res://ui/notification.png" id="1_dqbkm"]
 [ext_resource type="Script" path="res://ui/notification.gd" id="2_x54cw"]
 [ext_resource type="Texture2D" uid="uid://b83qxk3x6ko3s" path="res://piece/sushi_1.png" id="2_ycj84"]
-[ext_resource type="Texture2D" uid="uid://dnhp53riwvjre" path="res://piece/sushi_2.png" id="4_myi0b"]
+[ext_resource type="Texture2D" uid="uid://c5utcgvbqv0vj" path="res://piece/sushi_2.png" id="4_myi0b"]
 [ext_resource type="Texture2D" uid="uid://6kps6i4p0a0r" path="res://piece/sushi_3.png" id="5_71i0t"]
 [ext_resource type="Texture2D" uid="uid://c06dtay6ui6rg" path="res://piece/sushi_4.png" id="6_7rh2w"]
 
