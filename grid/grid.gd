@@ -27,7 +27,7 @@ signal delivered_tray
 @onready var movement_timer = $MovementTimer
 @onready var background_grid = $BackgroundGrid
 @onready var placed_pieces_container = $PlacedPiecesContainer
-@onready var random_stream_player_component = $RandomStreamPlayerComponent as RandomStreamPlayer
+@onready var random_stream_player: AudioStreamPlayer = $RandomStreamPlayerComponent
 
 var scene = preload("res://grid/square.tscn")
 
@@ -86,7 +86,7 @@ func _process(delta):
 				can_move = false
 		if can_move:
 			if new_position != piece.position:
-				random_stream_player_component.play_random()
+				random_stream_player.play_random()
 			piece.position = new_position
 		
 		movement_timer.start()

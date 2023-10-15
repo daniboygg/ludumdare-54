@@ -1,9 +1,9 @@
-[gd_resource type="AudioBusLayout" format=3 uid="uid://o1odty6gd2p1"]
+[gd_resource type="AudioBusLayout" format=3 uid="uid://dqnu5j4va620j"]
 
 [resource]
 bus/1/name = &"sfx"
 bus/1/solo = false
 bus/1/mute = false
 bus/1/bypass_fx = false
-bus/1/volume_db = -3.54298
+bus/1/volume_db = -10.9863
 bus/1/send = &"Master"

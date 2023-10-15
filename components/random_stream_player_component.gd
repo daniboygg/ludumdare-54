@@ -19,5 +19,4 @@ func play_random():
 		
 	stream = streams.pick_random()
 	
-	print(bus)
 	play()
