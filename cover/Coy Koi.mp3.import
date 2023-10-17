@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c2y8gt00u6h2t"
+path="res://.godot/imported/Coy Koi.mp3-cbb7cba2c0446d60a5ab05ff6fc40339.mp3str"
+
+[deps]
+
+source_file="res://cover/Coy Koi.mp3"
+dest_files=["res://.godot/imported/Coy Koi.mp3-cbb7cba2c0446d60a5ab05ff6fc40339.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
