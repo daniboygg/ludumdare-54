@@ -549,7 +549,6 @@ horizontal_alignment = 1
 
 [node name="AddTime" type="Label" parent="MoneyContainer/Node2D"]
 unique_name_in_owner = true
-visible = false
 modulate = Color(0.678431, 0.831373, 0.670588, 1)
 anchors_preset = 8
 anchor_left = 0.5

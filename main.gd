@@ -28,6 +28,7 @@ func _process(delta):
 func on_timeout():
 	var end = end_scene.instantiate()
 	add_child(end)
+	Global.end_game.emit()
 
 
 func on_delivered_tray(is_complete: bool):

@@ -27,6 +27,7 @@ func _ready():
 	Global.added_money.connect(on_added_money)
 	Global.current_shape_changed.connect(on_current_shape_changed)
 	Global.multiplier_changed.connect(on_multiplier_changed)
+	Global.end_game.connect(on_end_game)
 	set_money_label(Global.money)
 	on_current_shape_changed(Global.current_shape)
 	on_multiplier_changed(Global.current_multiplier)
@@ -132,3 +133,7 @@ func on_multiplier_changed(multiplier_amount: float):
 		multiplier_label.show()
 		multiplier.show()
 		multiplier.text = "x%.2f" % multiplier_amount
+		
+		
+func on_end_game():
+	get_tree().paused = true

@@ -7,6 +7,7 @@ signal added_time(float)
 signal added_money(float)
 signal current_shape_changed(int)
 signal multiplier_changed(float)
+signal end_game
 
 signal deliver_tray_animation_end
 
