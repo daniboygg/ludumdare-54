@@ -28,6 +28,10 @@ signal delivered_tray
 @onready var background_grid = $BackgroundGrid
 @onready var placed_pieces_container = $PlacedPiecesContainer
 @onready var random_stream_player: AudioStreamPlayer = $RandomStreamPlayerComponent
+@onready var rotation_stream_player = $RotationStreamPlayer
+@onready var place_stream_player = $PlaceStreamPlayer
+@onready var error_stream_player = $ErrorStreamPlayer
+@onready var deliver_stream_player = $DeliverStreamPlayer
 
 var scene = preload("res://grid/square.tscn")
 
@@ -47,14 +51,17 @@ func _process(delta):
 		return 
 		
 	if Input.is_action_just_pressed("ui_deliver_tray"):
+		deliver_stream_player.play_random()
 		deliver_tray()
 		
 	if Input.is_action_just_pressed("ui_rotate"):
+		rotation_stream_player.play_random()
 		piece.rotate_piece()
 		
 	if Input.is_action_just_pressed("ui_place_piece"):
 		var can_place := can_place()
 		if can_place:
+			place_stream_player.play_random()
 			for v in piece.children_position(get_piece_position_in_grid()):
 				occupation_matrix[v.y][v.x] = true
 			piece.select()
@@ -68,6 +75,7 @@ func _process(delta):
 			if is_grid_full():
 				deliver_tray()
 		else:
+			error_stream_player.play_random()
 			piece.show_wrong_place()
 			
 	if Input.is_action_just_pressed("ui_change_piece"):

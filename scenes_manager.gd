@@ -11,7 +11,7 @@ func _ready():
 func on_start_pressed():
 	var bus_index = AudioServer.get_bus_index("music")
 	var volume = AudioServer.get_bus_volume_db(bus_index)
-	AudioServer.set_bus_volume_db(bus_index, volume - 12)
+	AudioServer.set_bus_volume_db(bus_index, volume - 18)
 	
 	remove_child(cover)
 	add_child(main_scene.instantiate())

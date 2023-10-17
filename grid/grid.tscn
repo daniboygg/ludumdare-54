@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://ccbk0xpw43icg"]
+[gd_scene load_steps=28 format=3 uid="uid://ccbk0xpw43icg"]
 
 [ext_resource type="Script" path="res://grid/grid.gd" id="1_e564q"]
 [ext_resource type="PackedScene" uid="uid://7fjitqpsw5ak" path="res://components/random_stream_player_component.tscn" id="2_gkodv"]
@@ -12,6 +12,21 @@
 [ext_resource type="AudioStream" uid="uid://dvnxpit2rslbh" path="res://grid/sound/move8.wav" id="10_3wfkq"]
 [ext_resource type="AudioStream" uid="uid://gcbi82t16wiy" path="res://grid/sound/move9.wav" id="11_ynorq"]
 [ext_resource type="AudioStream" uid="uid://civww6w8y5xfb" path="res://grid/sound/move10.wav" id="12_x0rtt"]
+[ext_resource type="AudioStream" uid="uid://dtohmjw68fxsl" path="res://grid/sound/switch1.ogg" id="13_y1hcf"]
+[ext_resource type="AudioStream" uid="uid://cugu1q242qeh3" path="res://grid/sound/switch2.ogg" id="14_yq270"]
+[ext_resource type="AudioStream" uid="uid://cybucqxf2136w" path="res://grid/sound/switch3.ogg" id="15_7f2ee"]
+[ext_resource type="AudioStream" uid="uid://dkms7fvia2uei" path="res://grid/sound/switch4.ogg" id="16_asrbr"]
+[ext_resource type="AudioStream" uid="uid://2vyw450qo7a7" path="res://grid/sound/switch5.ogg" id="17_karvn"]
+[ext_resource type="AudioStream" uid="uid://bsg8jw8jwnu1e" path="res://grid/sound/switch6.ogg" id="18_4rlmi"]
+[ext_resource type="AudioStream" uid="uid://dmtw8re8y4e3x" path="res://grid/sound/switch7.ogg" id="19_k85kl"]
+[ext_resource type="AudioStream" uid="uid://bulol7hxgwg5p" path="res://grid/sound/switch8.ogg" id="20_v57li"]
+[ext_resource type="AudioStream" uid="uid://1a7ybk6pjv8p" path="res://grid/sound/switch9.ogg" id="21_1m5d8"]
+[ext_resource type="AudioStream" uid="uid://ctr6y3dncuynm" path="res://grid/sound/switch10.ogg" id="22_i6k78"]
+[ext_resource type="AudioStream" uid="uid://j4h3t53irkvw" path="res://grid/sound/cardPlace1.ogg" id="23_0kh1b"]
+[ext_resource type="AudioStream" uid="uid://b82qcs8th0r5r" path="res://grid/sound/cardPlace2.ogg" id="24_tq6nt"]
+[ext_resource type="AudioStream" uid="uid://d2wra6ury0b5k" path="res://grid/sound/cardPlace3.ogg" id="25_wlxeq"]
+[ext_resource type="AudioStream" uid="uid://b3gpygdndm04p" path="res://grid/sound/cardPlace4.ogg" id="26_sycvu"]
+[ext_resource type="AudioStream" uid="uid://c0u3ln51oxigf" path="res://grid/sound/error_008.ogg" id="27_mk7mf"]
 
 [node name="Grid" type="Node2D"]
 script = ExtResource("1_e564q")
@@ -19,6 +34,25 @@ script = ExtResource("1_e564q")
 [node name="RandomStreamPlayerComponent" parent="." instance=ExtResource("2_gkodv")]
 bus = &"sfx"
 streams = Array[AudioStream]([ExtResource("3_0ma4n"), ExtResource("4_42do7"), ExtResource("5_8bwyv"), ExtResource("6_g14vj"), ExtResource("7_88e8b"), ExtResource("8_g87kg"), ExtResource("9_ngmfu"), ExtResource("10_3wfkq"), ExtResource("11_ynorq"), ExtResource("12_x0rtt")])
+
+[node name="RotationStreamPlayer" parent="." instance=ExtResource("2_gkodv")]
+volume_db = 3.0
+bus = &"sfx"
+streams = Array[AudioStream]([ExtResource("13_y1hcf"), ExtResource("14_yq270"), ExtResource("15_7f2ee"), ExtResource("16_asrbr"), ExtResource("17_karvn"), ExtResource("18_4rlmi"), ExtResource("19_k85kl"), ExtResource("20_v57li"), ExtResource("21_1m5d8"), ExtResource("22_i6k78")])
+
+[node name="PlaceStreamPlayer" parent="." instance=ExtResource("2_gkodv")]
+volume_db = 3.0
+bus = &"sfx"
+streams = Array[AudioStream]([ExtResource("23_0kh1b"), ExtResource("24_tq6nt"), ExtResource("25_wlxeq"), ExtResource("26_sycvu")])
+
+[node name="ErrorStreamPlayer" parent="." instance=ExtResource("2_gkodv")]
+volume_db = 3.0
+bus = &"sfx"
+streams = Array[AudioStream]([ExtResource("27_mk7mf")])
+randomize_pitch = true
+
+[node name="DeliverStreamPlayer" parent="." instance=ExtResource("2_gkodv")]
+bus = &"sfx"
 
 [node name="MovementTimer" type="Timer" parent="."]
 wait_time = 0.09
