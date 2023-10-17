@@ -10,6 +10,9 @@ extends CanvasLayer
 
 @onready var table = %Table
 
+@onready var selected_piece = %SelectedPiece
+
+
 var notificaton_scene = preload("res://ui/notification.tscn")
 
 
@@ -18,6 +21,9 @@ func _ready():
 	Global.sushi_placed.connect(on_sushi_placed)
 	Global.added_time.connect(on_added_time)
 	Global.added_money.connect(on_added_money)
+	Global.current_shape_changed.connect(on_current_shape_changed)
+	set_money_label(Global.money)
+	on_current_shape_changed(Global.current_shape)
 	
 	for child in panel_container.get_children():
 		panel_container.remove_child(child)
@@ -93,4 +99,13 @@ func on_added_money(more_money: float):
 		
 func set_money_label(money: float):
 	money_label.text = "$ %.2f" % money
+	
+
+func on_current_shape_changed(shape: int):
+	var children = selected_piece.get_children() as Array[PieceLabel]
+	for i in len(children):
+		if i == shape:
+			children[i].select()
+		else:
+			children[i].deselect()
 	

@@ -37,7 +37,6 @@ var scene = preload("res://grid/square.tscn")
 
 var pieces_placed: Array[Piece] = []
 var occupation_matrix: Array = []
-var cur_scene_index = 0
 
 
 func _ready():
@@ -79,8 +78,8 @@ func _process(delta):
 			piece.show_wrong_place()
 			
 	if Input.is_action_just_pressed("ui_change_piece"):
-		cur_scene_index = (cur_scene_index + 1) % len(Global.shapes)
-		var shape = Global.shapes[cur_scene_index]
+		Global.set_current_shape((Global.current_shape + 1) % len(Global.shapes))
+		var shape = Global.shapes[Global.current_shape]
 		piece.positions = shape
 		piece.draw()
 		
