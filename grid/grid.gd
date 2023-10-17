@@ -159,11 +159,19 @@ func can_place() -> bool:
 	
 
 func calculate_grid_money():
+	var square_value = Global.square_value
+	var multiplier = Global.current_multiplier
+	
 	var more_money := 0.0
 	for row in rows:
 		for col in cols:
 			if occupation_matrix[row][col]:
-				more_money += 0.2
+				more_money += square_value * multiplier
+	
+	if is_grid_full():
+		Global.next_multiplier_level()
+	else:
+		Global.reset_multiplier()
 	
 	Global.add_money(more_money)
 	

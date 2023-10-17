@@ -12,6 +12,10 @@ extends CanvasLayer
 
 @onready var selected_piece = %SelectedPiece
 
+@onready var multiplier_label = %MultiplierLabel
+@onready var multiplier = %Multiplier
+
+
 
 var notificaton_scene = preload("res://ui/notification.tscn")
 
@@ -22,8 +26,10 @@ func _ready():
 	Global.added_time.connect(on_added_time)
 	Global.added_money.connect(on_added_money)
 	Global.current_shape_changed.connect(on_current_shape_changed)
+	Global.multiplier_changed.connect(on_multiplier_changed)
 	set_money_label(Global.money)
 	on_current_shape_changed(Global.current_shape)
+	on_multiplier_changed(Global.current_multiplier)
 	
 	for child in panel_container.get_children():
 		panel_container.remove_child(child)
@@ -109,3 +115,12 @@ func on_current_shape_changed(shape: int):
 		else:
 			children[i].deselect()
 	
+	
+func on_multiplier_changed(multiplier_amount: float):
+	if multiplier_amount == 1.0:
+		multiplier_label.hide()
+		multiplier.hide()
+	else:
+		multiplier_label.show()
+		multiplier.show()
+		multiplier.text = "x%.2f" % multiplier_amount

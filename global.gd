@@ -6,11 +6,11 @@ signal placed_sushi_requested
 signal added_time(float)
 signal added_money(float)
 signal current_shape_changed(int)
+signal multiplier_changed(float)
 
 signal deliver_tray_animation_end
 
 var pending_sushi_pieces: Array[PieceShape] = []
-var money := 0.0
 
 var shapes = [
 	load("res://piece/one.tres"),
@@ -25,6 +25,21 @@ func set_current_shape(shape: int):
 	current_shape = shape
 	current_shape_changed.emit(shape)
 
+
+var square_value := 0.2
+var current_multiplier := 1.5
+
+func reset_multiplier():
+	current_multiplier = 1.0
+	multiplier_changed.emit(current_multiplier)
+
+
+func next_multiplier_level():
+	current_multiplier = min(current_multiplier + 0.25, 2.5)
+	multiplier_changed.emit(current_multiplier)
+
+
+var money := 0.0
 
 func add_money(more_money: float):
 	money += more_money
