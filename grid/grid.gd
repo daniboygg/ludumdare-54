@@ -2,7 +2,7 @@
 class_name Grid
 extends Node2D
 
-signal delivered_tray
+signal delivered_tray(is_complete: bool)
 
 @export var rows := 3:
 	set(new_rows):
@@ -107,7 +107,13 @@ func deliver_tray():
 	calculate_grid_money()
 	if not Engine.is_editor_hint():
 		piece.hide()
-	delivered_tray.emit()
+	
+	if is_grid_full() && Global.pending_sushi_pieces.is_empty():
+		Global.next_multiplier_level()
+	else:
+		Global.reset_multiplier()
+		
+	delivered_tray.emit(Global.pending_sushi_pieces.is_empty())
 
 
 func set_grid():
@@ -167,11 +173,6 @@ func calculate_grid_money():
 		for col in cols:
 			if occupation_matrix[row][col]:
 				more_money += square_value * multiplier
-	
-	if is_grid_full():
-		Global.next_multiplier_level()
-	else:
-		Global.reset_multiplier()
 	
 	Global.add_money(more_money)
 	

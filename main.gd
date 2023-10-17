@@ -29,9 +29,11 @@ func on_timeout():
 	print("End of game")
 
 
-func on_delivered_tray():
+func on_delivered_tray(is_complete: bool):
 	animation_player.play("deliver_tray")
-	
+	if not is_complete:
+		arena_time_manager.add_time(Global.decrease_time)
+		Global.added_time.emit(Global.decrease_time)
 	
 func on_animation_finished(name):
 	if name == "deliver_tray":
@@ -42,9 +44,7 @@ func on_animation_finished(name):
 		pass
 		
 
-
 func on_placed_sushi_requested():
-	var more_time := 10.0
-	arena_time_manager.add_time(more_time)
-	Global.added_time.emit(more_time)
+	arena_time_manager.add_time(Global.increase_time)
+	Global.added_time.emit(Global.increase_time)
 	

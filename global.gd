@@ -26,6 +26,8 @@ func set_current_shape(shape: int):
 	current_shape_changed.emit(shape)
 
 
+var increase_time := 2.0
+var decrease_time := -10.0
 var square_value := 0.2
 var current_multiplier := 1.5
 

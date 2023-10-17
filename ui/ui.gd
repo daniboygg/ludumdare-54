@@ -90,9 +90,15 @@ func draw_notifications(animate_last: bool):
 		panel_container.add_child(notification)
 		notification.set_sushi_piece(piece_index)
 		
+
 func on_added_time(more_time: float):
-	add_time.text = "+%d" % int(more_time)
-	animation_player.play("add_time")
+	if more_time >= 0:
+		add_time.text = "+ %d" % int(more_time)
+		animation_player.play("add_time")
+	else:
+		add_time.text = "%d" % int(more_time)
+		animation_player.play("remove_time")
+	
 	
 func on_added_money(more_money: float):
 	var tween = create_tween()
