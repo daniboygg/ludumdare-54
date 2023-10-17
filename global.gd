@@ -29,7 +29,7 @@ func set_current_shape(shape: int):
 var increase_time := 2.0
 var decrease_time := -10.0
 var square_value := 0.2
-var current_multiplier := 1.5
+var current_multiplier := 1.0
 
 func reset_multiplier():
 	current_multiplier = 1.0

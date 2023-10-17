@@ -19,7 +19,9 @@ func get_time_elapsed():
 
 
 func add_time(seconds: float):
-	timer.start(timer.time_left + seconds)
+    # 0.1 hack because <= 0 values start the timer as is and not set the new time
+	var new_time = max(timer.time_left + seconds, 0.1)
+	timer.start(new_time)
 	
 
 func on_timer_timeout():

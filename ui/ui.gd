@@ -34,6 +34,8 @@ func _ready():
 	for child in panel_container.get_children():
 		panel_container.remove_child(child)
 		
+	draw_notifications(true)
+		
 
 func _process(_delta):
 	assert(arena_time_manager != null, "You must set an arena_time_manager")

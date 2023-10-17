@@ -7,7 +7,7 @@ extends Node
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var grid_scene = preload("res://grid/grid.tscn")
-
+var end_scene = preload("res://ui/end.tscn")
 
 func _ready():
 	arena_time_manager.timeout.connect(on_timeout)
@@ -26,7 +26,8 @@ func _process(delta):
 	
 	
 func on_timeout():
-	print("End of game")
+	var end = end_scene.instantiate()
+	add_child(end)
 
 
 func on_delivered_tray(is_complete: bool):
@@ -35,6 +36,7 @@ func on_delivered_tray(is_complete: bool):
 		arena_time_manager.add_time(Global.decrease_time)
 		Global.added_time.emit(Global.decrease_time)
 	
+
 func on_animation_finished(name):
 	if name == "deliver_tray":
 		Global.deliver_tray_animation_end.emit()

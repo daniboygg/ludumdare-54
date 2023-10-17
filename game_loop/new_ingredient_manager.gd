@@ -71,7 +71,7 @@ func generate_play():
 				
 	if debug:
 		print_grid()
-	timer.start()
+	on_timeout()
 
 
 func print_grid():
@@ -117,3 +117,4 @@ func on_timeout():
 	Global.pending_sushi_pieces.append(shape)
 	Global.new_piece.emit()
 	timer.start()
+	
