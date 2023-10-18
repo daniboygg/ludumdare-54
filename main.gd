@@ -8,6 +8,7 @@ extends Node
 
 var grid_scene = preload("res://grid/grid.tscn")
 var end_scene = preload("res://ui/end.tscn")
+var tip_scene = preload("res://ui/tip.tscn")
 
 func _ready():
 	arena_time_manager.timeout.connect(on_timeout)
@@ -15,7 +16,19 @@ func _ready():
 	animation_player.animation_finished.connect(on_animation_finished)
 	
 	new_ingredient_manager.generate_play()
-	set_grid()
+	grid.delivered_tray.connect(on_delivered_tray)
+
+	new_ingredient_manager.rows = grid.rows
+	new_ingredient_manager.cols = grid.cols
+	
+	if Global.show_first_how_to_play:
+		Global.show_first_how_to_play = false
+		var tip = tip_scene.instantiate() as Tip
+		tip.title = "Your new job!!"
+		tip.message = "You are in charge of prepare the sushi trays in time!\n" \
+			 + "The order will be on the top of the screen\n\n"\
+			 + "Sometimes the order will not fill the full tray, but you'll get a reward if the tray is full"
+		add_child(tip)
 
 func _process(delta):
 	if Input.is_action_just_pressed("ui_create_ingredient"):
@@ -30,8 +43,19 @@ func on_timeout():
 func on_delivered_tray(is_complete: bool):
 	animation_player.play("deliver_tray")
 	if not is_complete:
-		arena_time_manager.add_time(Global.decrease_time)
-		Global.added_time.emit(Global.decrease_time)
+		if Global.show_first_deliver_incomplete:
+			Global.show_first_deliver_incomplete = false
+			var tip = tip_scene.instantiate() as Tip
+			tip.title = "Careful"
+			tip.message = "If you deliver the tray before complete the order " \
+				 + "your time will be reduced!\n\n"\
+				 + "This time is fine, make sure it does not happen again!"
+			add_child(tip)
+		else:
+			arena_time_manager.add_time(Global.decrease_time)
+			Global.added_time.emit(Global.decrease_time)
+	
+	new_ingredient_manager.generate_play()
 	
 
 func on_animation_finished(name):
@@ -47,9 +71,3 @@ func on_placed_sushi_requested():
 	arena_time_manager.add_time(Global.increase_time)
 	Global.added_time.emit(Global.increase_time)
 	
-	
-func set_grid():
-	grid.delivered_tray.connect(on_delivered_tray)
-
-	new_ingredient_manager.rows = grid.rows
-	new_ingredient_manager.cols = grid.cols

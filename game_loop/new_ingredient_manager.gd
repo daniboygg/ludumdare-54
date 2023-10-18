@@ -19,6 +19,9 @@ func _ready():
 	
 	
 func generate_play():
+	Global.pending_sushi_pieces = []
+	grid = []
+	
 	for row in rows:
 		var row_grid = []
 		for col in cols:
@@ -40,6 +43,7 @@ func generate_play():
 			# aggresivelly fill all with ones 
 			piece_shape = Global.shapes[0]
 			direction = Piece.Direction.UP
+			break
 		
 		var can_place = true
 		for v in piece_shape.get_shape_for_direction(direction):

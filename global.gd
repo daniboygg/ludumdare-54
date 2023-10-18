@@ -28,6 +28,8 @@ func set_current_shape(shape: int):
 
 var money := 0.0
 var trays_delivered := 0
+var show_first_deliver_incomplete := true
+var show_first_how_to_play := true
 
 func add_money(more_money: float):
 	money += more_money
@@ -45,7 +47,7 @@ func restart_game():
 
 
 var increase_time := 2.0
-var decrease_time := -10.0
+var decrease_time := -5.0
 var square_value := 0.2
 var current_multiplier := 1.0
 

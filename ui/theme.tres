@@ -115,9 +115,14 @@ corner_radius_bottom_left = 4
 corner_detail = 6
 
 [resource]
+Button/font_sizes/font_size = 45
 Button/styles/hover = SubResource("StyleBoxFlat_cfbna")
 Button/styles/normal = SubResource("StyleBoxFlat_kpkmd")
 Button/styles/pressed = SubResource("StyleBoxFlat_40pop")
+MarginContainer/constants/margin_bottom = 20
+MarginContainer/constants/margin_left = 20
+MarginContainer/constants/margin_right = 20
+MarginContainer/constants/margin_top = 20
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_md2gs")
 VSlider/icons/grabber = SubResource("ImageTexture_noa6u")
 VSlider/icons/grabber_disabled = SubResource("ImageTexture_5q5vr")
