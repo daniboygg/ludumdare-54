@@ -1,6 +1,7 @@
-[gd_scene load_steps=12 format=3 uid="uid://dtiq3qoeo1pjc"]
+[gd_scene load_steps=13 format=3 uid="uid://dtiq3qoeo1pjc"]
 
 [ext_resource type="Script" path="res://main.gd" id="1_etph3"]
+[ext_resource type="AudioStream" uid="uid://c2y8gt00u6h2t" path="res://cover/Coy Koi.mp3" id="2_b3mup"]
 [ext_resource type="PackedScene" uid="uid://cwy72p08fr6td" path="res://components/arena_time_manager.tscn" id="2_pymw2"]
 [ext_resource type="PackedScene" uid="uid://2hdqlrcfs6y1" path="res://ui/ui.tscn" id="2_ywivg"]
 [ext_resource type="PackedScene" uid="uid://05u1gs13inue" path="res://game_loop/new_ingredient_manager.tscn" id="3_s1g2f"]
@@ -107,6 +108,12 @@ script = ExtResource("1_etph3")
 libraries = {
 "": SubResource("AnimationLibrary_0jsje")
 }
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_b3mup")
+volume_db = -20.0
+autoplay = true
+bus = &"music"
 
 [node name="NewIngredientManager" parent="." instance=ExtResource("3_s1g2f")]
 timeout_seconds = 2.0

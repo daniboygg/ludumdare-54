@@ -16,9 +16,6 @@ var debug = false
 func _ready():
 	timer.wait_time = timeout_seconds
 	timer.timeout.connect(on_timeout)
-	timer.start()
-	
-	generate_play()
 	
 	
 func generate_play():

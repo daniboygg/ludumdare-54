@@ -175,6 +175,7 @@ func calculate_grid_money():
 				more_money += square_value * multiplier
 	
 	Global.add_money(more_money)
+	Global.add_tray()
 	
 
 func is_outside(v: Vector2i) -> bool:

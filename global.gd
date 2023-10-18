@@ -7,7 +7,6 @@ signal added_time(float)
 signal added_money(float)
 signal current_shape_changed(int)
 signal multiplier_changed(float)
-signal end_game
 
 signal deliver_tray_animation_end
 
@@ -25,6 +24,24 @@ var current_shape := 2
 func set_current_shape(shape: int):
 	current_shape = shape
 	current_shape_changed.emit(shape)
+	
+
+var money := 0.0
+var trays_delivered := 0
+
+func add_money(more_money: float):
+	money += more_money
+	added_money.emit(money)
+	
+func add_tray():
+	trays_delivered += 1
+
+
+func restart_game():
+	money = 0.0
+	trays_delivered = 0
+	pending_sushi_pieces = []
+	reset_multiplier()
 
 
 var increase_time := 2.0
@@ -40,10 +57,3 @@ func reset_multiplier():
 func next_multiplier_level():
 	current_multiplier = min(current_multiplier + 0.25, 2.5)
 	multiplier_changed.emit(current_multiplier)
-
-
-var money := 0.0
-
-func add_money(more_money: float):
-	money += more_money
-	added_money.emit(money)
