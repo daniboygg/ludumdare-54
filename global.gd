@@ -39,18 +39,21 @@ func add_money(more_money: float):
 func add_tray():
 	trays_delivered += 1
 
+var increase_time := 4.0
+var decrease_time := -5.0
+var square_value := 1.0
+var current_multiplier := 1.0
 
 func restart_game():
+	increase_time = 5.0
+	decrease_time = -4.0
+	square_value = 1.0
+	current_multiplier = 1.0
 	money = 0.0
 	trays_delivered = 0
 	pending_sushi_pieces = []
 	reset_multiplier()
 
-
-var increase_time := 5.0
-var decrease_time := -5.0
-var square_value := 1.0
-var current_multiplier := 1.0
 
 func reset_multiplier():
 	current_multiplier = 1.0

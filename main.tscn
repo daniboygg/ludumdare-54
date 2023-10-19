@@ -119,7 +119,7 @@ bus = &"music"
 timeout_seconds = 2.0
 
 [node name="ArenaTimeManager" parent="." instance=ExtResource("2_pymw2")]
-wait_time = 20.0
+wait_time = 100.0
 
 [node name="TextureRect" type="TextureRect" parent="."]
 modulate = Color(0.968627, 0.968627, 0.968627, 1)

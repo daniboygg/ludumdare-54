@@ -80,12 +80,12 @@ func on_animation_finished(name):
 		Global.deliver_tray_animation_end.emit()
 		
 		match Global.trays_delivered:
-			2:
+			1:
 				set_level(Level.TWO)
-			6:
+			2:
 				set_level(Level.THREE)
 			var limit:
-				if limit > 10 && current_level != Level.FOUR: 
+				if limit > 3 && current_level != Level.FOUR: 
 					set_level(Level.FOUR)
 				else:
 					new_ingredient_manager.generate_play()
@@ -110,14 +110,20 @@ func set_level(level: Level):
 			rows = 4
 			cols = 9
 			size = 128
+			Global.decrease_time = -7
+			Global.increase_time = 3
 		Level.THREE:
 			rows = 4
 			cols = 10
 			size = 114
+			Global.decrease_time = -9
+			Global.increase_time = 2
 		Level.FOUR:
 			rows = 5
 			cols = 11
 			size = 100
+			Global.decrease_time = -10
+			Global.increase_time = 1
 	
 	grid.rows = rows
 	grid.cols = cols
