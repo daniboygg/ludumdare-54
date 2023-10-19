@@ -10,16 +10,16 @@ var grid_scene = preload("res://grid/grid.tscn")
 var end_scene = preload("res://ui/end.tscn")
 var tip_scene = preload("res://ui/tip.tscn")
 
+enum Level {ONE, TWO, THREE, FOUR}
+var current_level := Level.ONE
+
 func _ready():
 	arena_time_manager.timeout.connect(on_timeout)
 	Global.placed_sushi_requested.connect(on_placed_sushi_requested)
 	animation_player.animation_finished.connect(on_animation_finished)
-	
-	new_ingredient_manager.generate_play()
 	grid.delivered_tray.connect(on_delivered_tray)
 
-	new_ingredient_manager.rows = grid.rows
-	new_ingredient_manager.cols = grid.cols
+	set_level(current_level)
 	
 	if Global.show_first_how_to_play:
 		Global.show_first_how_to_play = false
@@ -49,8 +49,9 @@ func _ready():
 
 
 func _process(delta):
-	if Input.is_action_just_pressed("ui_create_ingredient"):
-		Global.new_piece.emit(randi_range(0, len(Global.shapes) - 1))
+	pass
+#	if Input.is_action_just_pressed("ui_create_ingredient"):
+#		set_level((current_level + 1) % 3)
 	
 	
 func on_timeout():
@@ -73,17 +74,59 @@ func on_delivered_tray(is_complete: bool):
 			arena_time_manager.add_time(Global.decrease_time)
 			Global.added_time.emit(Global.decrease_time)
 	
-	new_ingredient_manager.generate_play()
-	
 
 func on_animation_finished(name):
 	if name == "deliver_tray":
 		Global.deliver_tray_animation_end.emit()
+		
+		match Global.trays_delivered:
+			2:
+				set_level(Level.TWO)
+			6:
+				set_level(Level.THREE)
+			var limit:
+				if limit > 10 && current_level != Level.FOUR: 
+					set_level(Level.FOUR)
+				else:
+					new_ingredient_manager.generate_play()
+		
 		animation_player.play("new_tray")
 		
 	if name == "new_tray":
 		pass
 		
+		
+func set_level(level: Level):
+	current_level = level
+	var rows := 4
+	var cols := 9
+	var size := 128
+	match level:
+		Level.ONE:
+			rows = 3
+			cols = 7
+			size = 164
+		Level.TWO:
+			rows = 4
+			cols = 9
+			size = 128
+		Level.THREE:
+			rows = 4
+			cols = 10
+			size = 114
+		Level.FOUR:
+			rows = 5
+			cols = 11
+			size = 100
+	
+	grid.rows = rows
+	grid.cols = cols
+	grid.piece_size = size
+	new_ingredient_manager.rows = grid.rows
+	new_ingredient_manager.cols = grid.cols
+	
+	new_ingredient_manager.generate_play()
+
 
 func on_placed_sushi_requested():
 	arena_time_manager.add_time(Global.increase_time)

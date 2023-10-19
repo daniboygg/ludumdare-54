@@ -149,7 +149,7 @@ position = Vector2(384, 512)
 offset_right = 40.0
 offset_bottom = 40.0
 scale = Vector2(29.1841, 13.181)
-color = Color(0.262745, 0.184314, 0.0352941, 1)
+color = Color(0.258824, 0.180392, 0.0352941, 0)
 
 [node name="Grid" parent="GridContainer" node_paths=PackedStringArray("piece") instance=ExtResource("5_jlagd")]
 position = Vector2(8, 8)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://ox8t1xaduuve"]
+[gd_scene load_steps=11 format=3 uid="uid://ox8t1xaduuve"]
 
 [ext_resource type="Texture2D" uid="uid://btjr1pxpr802f" path="res://cover/cover.png" id="1_pojxf"]
 [ext_resource type="Script" path="res://cover/cover.gd" id="1_rmt8v"]
@@ -8,6 +8,13 @@
 [ext_resource type="BitMap" uid="uid://cvcm6qrw1g3fg" path="res://cover/start_button_mask.png" id="5_ky076"]
 [ext_resource type="Texture2D" uid="uid://13kd7w237ll6" path="res://cover/volume_handler.png" id="8_x87c3"]
 [ext_resource type="Theme" uid="uid://cuh0l581t1f8j" path="res://ui/theme.tres" id="11_3rrty"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_re06d"]
+device = -1
+keycode = 4194309
+
+[sub_resource type="Shortcut" id="Shortcut_uglmi"]
+events = [SubResource("InputEventKey_re06d")]
 
 [node name="Cover" type="Node"]
 script = ExtResource("1_rmt8v")
@@ -26,6 +33,7 @@ offset_left = 706.0
 offset_top = 921.0
 offset_right = 1218.0
 offset_bottom = 1049.0
+shortcut = SubResource("Shortcut_uglmi")
 texture_normal = ExtResource("2_yg08j")
 texture_pressed = ExtResource("3_xqd0m")
 texture_hover = ExtResource("4_dyx0a")

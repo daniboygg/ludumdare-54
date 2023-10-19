@@ -7,20 +7,28 @@ signal delivered_tray(is_complete: bool)
 @export var rows := 3:
 	set(new_rows):
 		rows = new_rows
+		if piece != null:
+			piece.position = Vector2.ZERO
 		create_occupation_matrix()
 		draw_grid()
 		
 @export var cols := 3:
 	set(new_cols):
 		cols = new_cols
+		if piece != null:
+			piece.position = Vector2.ZERO
 		create_occupation_matrix()
 		draw_grid()
 		
 @export var piece_size := 128:
 	set(new_value):
 		piece_size = new_value
+		if piece != null:
+			piece.position = Vector2.ZERO
 		create_occupation_matrix()
 		draw_grid()
+		piece.piece_size = new_value
+		draw_piece()
 		
 @export var piece: Piece
 
