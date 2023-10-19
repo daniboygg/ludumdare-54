@@ -19,6 +19,7 @@ extends CanvasLayer
 
 
 var notificaton_scene = preload("res://ui/notification.tscn")
+var current_money := 0
 
 
 func _ready():
@@ -36,6 +37,7 @@ func _ready():
 		panel_container.remove_child(child)
 		
 	draw_notifications(true)
+	current_money = Global.money
 		
 
 func _process(_delta):
@@ -105,9 +107,10 @@ func on_added_time(more_time: float):
 		animation_player.play("remove_time")
 	
 	
-func on_added_money(more_money: float):
+func on_added_money(money: float):
 	var tween = create_tween()
-	tween.tween_method(set_money_label, Global.money, Global.money + more_money, 0.3)
+	var more_money = Global.money - current_money
+	tween.tween_method(set_money_label, current_money, Global.money, 0.3)
 	if more_money >= 0:
 		animation_player.play("money_change_positive")
 	else:
@@ -138,5 +141,4 @@ func on_multiplier_changed(multiplier_amount: float):
 		
 		
 func set_left_pieces():
-	print(len(Global.final_shapes))
-	left_pieces.text = "%d pieces left\nfor this tray" % len(Global.final_shapes)
+	left_pieces.text = "%d pieces left\nfor this order" % len(Global.final_shapes)

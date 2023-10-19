@@ -46,7 +46,7 @@ bus = &"sfx"
 streams = Array[AudioStream]([ExtResource("23_0kh1b"), ExtResource("24_tq6nt"), ExtResource("25_wlxeq"), ExtResource("26_sycvu")])
 
 [node name="ErrorStreamPlayer" parent="." instance=ExtResource("2_gkodv")]
-volume_db = 3.0
+volume_db = 5.0
 bus = &"sfx"
 streams = Array[AudioStream]([ExtResource("27_mk7mf")])
 randomize_pitch = true

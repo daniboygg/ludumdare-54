@@ -25,10 +25,27 @@ func _ready():
 		Global.show_first_how_to_play = false
 		var tip = tip_scene.instantiate() as Tip
 		tip.title = "Your new job!!"
-		tip.message = "You are in charge of prepare the sushi trays in time!\n" \
-			 + "The order will be on the top of the screen\n\n"\
-			 + "Sometimes the order will not fill the full tray, but you'll get a reward if the tray is full"
+		tip.message = "You are in charge of prepare sushi trays in time, "\
+			+ "make as much money as possible!!\n\n"\
+			+ "Try to complete all the pieces in the order (top of the screen)\n\n"\
+			+ "Sometimes the order will not fill the full tray, but you'll get a reward if the tray is full"
 		add_child(tip)
+		
+		await tip.tip_closed
+		
+		remove_child(tip)
+		
+		Global.show_first_how_to_play = false
+		tip = tip_scene.instantiate() as Tip
+		tip.title = "How to play"
+		tip.message = "Move the pieces around with WASD or arrow keys\n\n" \
+			 + "Select the pieces with Q/E\n\n"\
+			 + "Rotate with R\n\n"\
+			 + "Place sushi piece in tray with SPACE\n\n"\
+			 + "Deliver sushi tray with G" 
+		add_child(tip)
+		
+		await tip.tip_closed
 
 
 func _process(delta):
@@ -47,7 +64,7 @@ func on_delivered_tray(is_complete: bool):
 		if Global.show_first_deliver_incomplete:
 			Global.show_first_deliver_incomplete = false
 			var tip = tip_scene.instantiate() as Tip
-			tip.title = "Careful"
+			tip.title = "Careful!!"
 			tip.message = "If you deliver the tray before complete the order " \
 				 + "your time will be reduced!\n\n"\
 				 + "This time is fine, make sure it does not happen again!"

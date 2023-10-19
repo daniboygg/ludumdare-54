@@ -50,7 +50,7 @@ func restart_game():
 var increase_time := 5.0
 var decrease_time := -5.0
 var square_value := 1.0
-var current_multiplier := 1.25
+var current_multiplier := 1.0
 
 func reset_multiplier():
 	current_multiplier = 1.0
