@@ -1,6 +1,13 @@
-[gd_scene load_steps=2 format=3 uid="uid://cm75yurcxpvu8"]
+[gd_scene load_steps=4 format=3 uid="uid://cm75yurcxpvu8"]
 
 [ext_resource type="Script" path="res://ui/end.gd" id="1_eckhe"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_mtf30"]
+device = -1
+keycode = 4194309
+
+[sub_resource type="Shortcut" id="Shortcut_slcma"]
+events = [SubResource("InputEventKey_mtf30")]
 
 [node name="EndScreen" type="Control"]
 process_mode = 3
@@ -100,4 +107,5 @@ horizontal_alignment = 1
 [node name="Restart" type="Button" parent="CanvasLayer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Restart"
+shortcut = SubResource("Shortcut_slcma")
+text = "[Enter] Restart"
