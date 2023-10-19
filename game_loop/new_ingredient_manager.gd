@@ -33,7 +33,7 @@ func generate_play():
 	var stuck_limit = 50
 	var stuck = 0
 	while not is_grid_full():
-		var piece_shape: PieceShape = Global.shapes[randi_range(1, 3)]
+		var piece_shape: PieceShape = Global.shapes[randi_range(0, 3)]
 		var direction: Piece.Direction = randi_range(0, 3)
 		
 		if stuck > stuck_limit:
