@@ -9,7 +9,6 @@ var rows: int = 4
 var cols: int = 9
 
 var grid: Array = []
-var final_shapes: Array[PieceShape] = []
 
 var debug = false
 
@@ -29,7 +28,7 @@ func generate_play():
 		grid.append(row_grid)
 		
 	var initial_position = Vector2i.ZERO
-	final_shapes = []
+	Global.final_shapes = []
 	
 	var stuck_limit = 50
 	var stuck = 0
@@ -54,7 +53,7 @@ func generate_play():
 		if can_place:
 			for v in piece_shape.get_shape_for_direction(direction):
 				grid[(initial_position + v).y][(initial_position + v).x] = true
-			final_shapes.append(piece_shape)
+			Global.final_shapes.append(piece_shape)
 			if stuck < stuck_limit:
 				stuck = 0
 			if debug:
@@ -87,7 +86,7 @@ func print_grid():
 		print(row_str)
 		
 	var shapes = ''
-	for i in final_shapes:
+	for i in Global.final_shapes:
 		shapes += '%s, ' % i.resource_name
 	print('Shapes: ', shapes)
 	print()
@@ -112,7 +111,7 @@ func can_place_in_position(pos: Vector2i) -> bool:
 
 	
 func on_timeout():
-	var shape: PieceShape = final_shapes.pop_front()
+	var shape: PieceShape = Global.final_shapes.pop_front()
 	if shape == null:
 		return
 	Global.pending_sushi_pieces.append(shape)

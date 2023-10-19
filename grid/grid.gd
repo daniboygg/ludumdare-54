@@ -77,7 +77,16 @@ func _process(delta):
 			error_stream_player.play_random()
 			piece.show_wrong_place()
 			
-	if Input.is_action_just_pressed("ui_change_piece"):
+	if Input.is_action_just_pressed("ui_change_piece_left"):
+		var new_index := (Global.current_shape - 1) % len(Global.shapes)
+		if new_index < 0:
+			new_index = len(Global.shapes) - 1
+		Global.set_current_shape(new_index)
+		var shape = Global.shapes[Global.current_shape]
+		piece.positions = shape
+		piece.draw()
+		
+	if Input.is_action_just_pressed("ui_change_piece_right"):
 		Global.set_current_shape((Global.current_shape + 1) % len(Global.shapes))
 		var shape = Global.shapes[Global.current_shape]
 		piece.positions = shape

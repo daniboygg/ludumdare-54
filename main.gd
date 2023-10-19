@@ -30,6 +30,7 @@ func _ready():
 			 + "Sometimes the order will not fill the full tray, but you'll get a reward if the tray is full"
 		add_child(tip)
 
+
 func _process(delta):
 	if Input.is_action_just_pressed("ui_create_ingredient"):
 		Global.new_piece.emit(randi_range(0, len(Global.shapes) - 1))

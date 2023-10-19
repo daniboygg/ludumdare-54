@@ -11,6 +11,7 @@ signal multiplier_changed(float)
 signal deliver_tray_animation_end
 
 var pending_sushi_pieces: Array[PieceShape] = []
+var final_shapes: Array[PieceShape] = []
 
 var shapes = [
 	load("res://piece/one.tres"),
@@ -46,10 +47,10 @@ func restart_game():
 	reset_multiplier()
 
 
-var increase_time := 2.0
+var increase_time := 5.0
 var decrease_time := -5.0
-var square_value := 0.2
-var current_multiplier := 1.0
+var square_value := 1.0
+var current_multiplier := 1.25
 
 func reset_multiplier():
 	current_multiplier = 1.0

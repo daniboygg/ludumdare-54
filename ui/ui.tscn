@@ -345,6 +345,23 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
+[node name="Node2D" type="Node2D" parent="MarginContainer"]
+position = Vector2(1760, 64)
+
+[node name="LeftPieces" type="Label" parent="MarginContainer/Node2D"]
+unique_name_in_owner = true
+z_index = 2
+offset_left = -168.0
+offset_top = -16.0
+offset_right = 118.0
+offset_bottom = 116.0
+theme_override_colors/font_outline_color = Color(0.196078, 0.305882, 0.423529, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 45
+text = "10 pieces left
+for this tray"
+horizontal_alignment = 1
+
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
 theme_override_constants/separation = 10
@@ -419,7 +436,8 @@ alignment = 1
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "[Q] Change 
-sushi piece"
+sushi piece
+to the left"
 
 [node name="SelectedPiece" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer2/Table/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
@@ -449,14 +467,14 @@ texture = ExtResource("4_3vnqb")
 [node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer2/Table/MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "[E] Rotate 
-sushi piece"
+text = "[E] Change 
+sushi piece
+to the right"
 
 [node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer2/HBoxContainer/PanelContainer2/Table/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "[Space] Place sushi piece 
-[G] Deliver sushi tray
+text = "[R] Rotate sushi piece  [Space] Place sushi piece  [G] Deliver sushi tray
 "
 horizontal_alignment = 1
 
@@ -500,7 +518,7 @@ pivot_offset = Vector2(150, 33)
 theme_override_colors/font_outline_color = Color(0.196078, 0.305882, 0.423529, 1)
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 45
-text = "$ 30.00"
+text = "$ 300000.00"
 horizontal_alignment = 1
 
 [node name="TimeLabel" type="Label" parent="MoneyContainer"]

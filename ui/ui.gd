@@ -15,6 +15,7 @@ extends CanvasLayer
 @onready var multiplier_label = %MultiplierLabel
 @onready var multiplier = %Multiplier
 
+@onready var left_pieces = %LeftPieces
 
 
 var notificaton_scene = preload("res://ui/notification.tscn")
@@ -91,6 +92,8 @@ func draw_notifications(animate_last: bool):
 		
 		panel_container.add_child(notification)
 		notification.set_sushi_piece(piece_index)
+	
+	set_left_pieces()
 		
 
 func on_added_time(more_time: float):
@@ -131,5 +134,9 @@ func on_multiplier_changed(multiplier_amount: float):
 	else:
 		multiplier_label.show()
 		multiplier.show()
-		multiplier.text = "x%.2f" % multiplier_amount
+		multiplier.text = "x %.2f" % multiplier_amount
 		
+		
+func set_left_pieces():
+	print(len(Global.final_shapes))
+	left_pieces.text = "%d pieces left\nfor this tray" % len(Global.final_shapes)

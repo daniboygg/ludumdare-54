@@ -1,6 +1,8 @@
 class_name Tip
 extends Control
 
+signal tip_closed
+
 @export var title: String
 @export var message: String
 
@@ -24,4 +26,5 @@ func _process(delta):
 	
 func on_continue_pressed():
 	get_tree().paused = false
+	tip_closed.emit()
 	queue_free()
