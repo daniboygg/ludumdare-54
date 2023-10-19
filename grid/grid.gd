@@ -43,6 +43,7 @@ func _ready():
 	if not Engine.is_editor_hint():
 		Global.deliver_tray_animation_end.connect(on_deliver_tray_animation_end)
 	set_grid()
+	draw_piece()
 	
 
 func _process(delta):
@@ -82,15 +83,11 @@ func _process(delta):
 		if new_index < 0:
 			new_index = len(Global.shapes) - 1
 		Global.set_current_shape(new_index)
-		var shape = Global.shapes[Global.current_shape]
-		piece.positions = shape
-		piece.draw()
+		draw_piece()
 		
 	if Input.is_action_just_pressed("ui_change_piece_right"):
 		Global.set_current_shape((Global.current_shape + 1) % len(Global.shapes))
-		var shape = Global.shapes[Global.current_shape]
-		piece.positions = shape
-		piece.draw()
+		draw_piece()
 		
 	if movement_timer.is_stopped():
 		var movement_vector := get_movement_vector()
@@ -106,6 +103,12 @@ func _process(delta):
 			piece.position = new_position
 		
 		movement_timer.start()
+
+
+func draw_piece():
+	var shape = Global.shapes[Global.current_shape]
+	piece.positions = shape
+	piece.draw()
 
 
 func on_deliver_tray_animation_end():
